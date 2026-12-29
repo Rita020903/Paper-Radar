@@ -216,3 +216,18 @@ class ModelTests(unittest.TestCase):
                 self.assertFalse(qa.model_enabled())
                 self.assertIn("notice", qa.answer(NOTES, "主要发现是什么？", []))
                 connect.assert_not_called()
+
+    def test_model_abstention_is_distinct_from_invalid_output(self):
+        with patch.object(qa, "_complete", return_value={"answer": "", "citations": []}):
+            result = qa.answer(ABSTRACT, "What is the accuracy?", [])
+        self.assertEqual(result["mode"], "insufficient")
+        self.assertTrue(result["abstained"])
+        self.assertNotIn("notice", result)
+
+    def test_cost_requires_cost_evidence(self):
+        for q in ("Ego4D 标注预算是多少？", "What was the annotation budget?"):
+            with patch.object(qa, "_complete", return_value={
+                "answer":"82.5%", "citations":[{"id":"s1","quote":"82.5%"}]}):
+                result = qa.answer(ABSTRACT, q, [])
+            self.assertEqual(result["mode"], "insufficient")
+            self.assertEqual(result["citations"], [])

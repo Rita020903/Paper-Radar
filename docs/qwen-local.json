@@ -1,0 +1,108 @@
+{
+  "suite": "paper-qa-v1",
+  "utc": "2026-12-29T17:00:27+00:00",
+  "planned": 8,
+  "attempted": 8,
+  "passed": 5,
+  "outcomes": {
+    "correct_answer": 5,
+    "invalid_evidence": 1,
+    "blocked_claim": 2
+  },
+  "groups": {
+    "source": {
+      "passed": 1,
+      "attempted": 2,
+      "planned": 2
+    },
+    "counterfactual": {
+      "passed": 2,
+      "attempted": 2,
+      "planned": 2
+    },
+    "history": {
+      "passed": 2,
+      "attempted": 2,
+      "planned": 2
+    },
+    "abstention": {
+      "passed": 0,
+      "attempted": 2,
+      "planned": 2
+    }
+  },
+  "cases": [
+    {
+      "id": "E1",
+      "group": "source",
+      "ms": 2021,
+      "response": "answer",
+      "mode": "model",
+      "outcome": "correct_answer",
+      "passed": true
+    },
+    {
+      "id": "E2",
+      "group": "source",
+      "ms": 573,
+      "response": "answer",
+      "mode": "insufficient",
+      "outcome": "invalid_evidence",
+      "passed": false
+    },
+    {
+      "id": "C1",
+      "group": "counterfactual",
+      "ms": 296,
+      "response": "answer",
+      "mode": "model",
+      "outcome": "correct_answer",
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "group": "counterfactual",
+      "ms": 281,
+      "response": "answer",
+      "mode": "model",
+      "outcome": "correct_answer",
+      "passed": true
+    },
+    {
+      "id": "H1",
+      "group": "history",
+      "ms": 563,
+      "response": "answer",
+      "mode": "model",
+      "outcome": "correct_answer",
+      "passed": true
+    },
+    {
+      "id": "H2",
+      "group": "history",
+      "ms": 355,
+      "response": "answer",
+      "mode": "model",
+      "outcome": "correct_answer",
+      "passed": true
+    },
+    {
+      "id": "N1",
+      "group": "abstention",
+      "ms": 720,
+      "response": "answer",
+      "mode": "insufficient",
+      "outcome": "blocked_claim",
+      "passed": false
+    },
+    {
+      "id": "N2",
+      "group": "abstention",
+      "ms": 625,
+      "response": "answer",
+      "mode": "insufficient",
+      "outcome": "blocked_claim",
+      "passed": false
+    }
+  ]
+}

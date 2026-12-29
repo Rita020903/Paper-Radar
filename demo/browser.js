@@ -1,5 +1,5 @@
 /* Connect this static demo to the same Python handlers as the local app.
-   Form data, API calls and downloads stay in the tab. */
+   The search adapter sends public discovery terms. Reading and ranking stay in the tab. */
 (() => {
   "use strict";
   const loader = document.querySelector("#demo-loading");
@@ -17,7 +17,7 @@
     ready:["Demo · resets on reload","演示 · 刷新重置"],
     error:["Could not start the demo. Check the connection or run the local version.","演示加载失败。请检查网络连接，或下载本机版。"],
     retry:["Try again","重试"],
-    about:["Sample data stays in this tab. Reload to start over.","模拟数据仅保留在当前页面，刷新后重新开始。"],
+    about:["Only live search terms leave this tab. Reload to reset your library.","仅联网检索词会发出，刷新后重置个人论文库。"],
     source:["Source code ↗","查看源码 ↗"]
   };
   function show() {

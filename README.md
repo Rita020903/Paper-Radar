@@ -4,10 +4,16 @@
 
 **What should I read today, and what evidence would change my decision?** Paper Radar checks a research question against your library, tries a second search when evidence is missing and builds a brief with up to three papers. You can inspect each step, challenge a finding and follow the quote back to its source.
 
+[**Search live arXiv records**](https://rita020903.github.io/Paper-Radar/?lang=en&mission=live) · [Local model results](docs/model-evaluation.md)
+
+**Try it without a key.** Search for `robotics` or `2005.11401`. You can compare up to eight public abstracts, rate the top three and undo your feedback. Choose **Ask this paper**, ask for findings and follow up with “What numbers support that?” Select a quote to locate it in the abstract. [DataCite](https://support.datacite.org/docs/rest-api) indexes arXiv records under DOI prefix `10.48550`. Recent submissions may take time to appear.
+
+**Why use excerpts in the public demo?** In a [one-off local test](docs/model-evaluation.md), Qwen2.5-1.5B-Instruct (4-bit) passed **5 of 8** fixed checks. It handled both controlled context changes but failed to abstain on two unsupported cost questions. The app blocked both responses. Online follow-ups retrieve source sentences, without a hosted LLM.
+
 [**Try the two-day digest**](https://rita020903.github.io/Paper-Radar/?lang=en&tour=1&mission=digest) · [Run 21 evaluation cases](evaluate_agent.py) · [Inspect the controller](radar/agent.py)
 
 1. Mark CheckList **Show less**. Open **Day 2**. Compare your top three with the unchanged team list and undo the vote. The arrivals are simulated from 11 notes. Your ranking is recalculated each time.
-2. Switch to **Research question**. Try “Only robotics papers published after 2025”. The starter library has no eligible result. Check why RT-2 was excluded.
+2. Switch to **Research question**. Try “Only robotics papers published after 2025”. A fresh starter library has no eligible result. Check why RT-2 was excluded.
 3. Ask “What is the annotation budget for Ego4D?” The agent checks the material and reports missing evidence. Try “How many hours were recorded in Ego4D?” to see a supported answer.
 
 [![Paper Radar research agent with a multilingual evaluation question, a ranked reading brief and a suggested action for the data collector.](docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Paper-Radar/?lang=en)
@@ -16,7 +22,7 @@
 
 Cross-paper questions search each text separately, flag missing evidence and leave the individual conversations untouched. The [search rules](radar/brief.py) use topic matches, keywords, subscriptions and feedback. The role suggestions are [handwritten prompts](radar/static/brief.js), separate from the evidence. Imported papers get general review questions. The sample citations point to bilingual reading notes. Check the linked originals before citing a result.
 
-> The demo runs Python and SQLite in your browser using Pyodide. Reloading resets the sample workspace. Run locally for live arXiv search, subscription updates, optional model calls and a persistent library.
+> The demo runs Python and SQLite in your browser using Pyodide. Reloading resets the sample workspace. Live searches send a public query or paper ID. Preferences, papers and conversations stay in the current tab. Run locally for scheduled updates, optional model calls and a persistent library.
 
 ## From daily digest to personal research agent
 

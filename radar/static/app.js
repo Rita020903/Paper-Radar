@@ -213,7 +213,7 @@ async function openPaper(id, mobile){
     $('introTitle').textContent=p.scope==='notes'?'一句话读懂':p.scope==='text'?'内容预览':'Abstract';
     original($('takeaway')).textContent=summary(p);
     $('material').textContent='查看'+scopeName[p.scope]+' · '+p.sections.length+' 段 ↗';
-    $('full').hidden=p.scope!=='abstract';
+    $('full').hidden=!!$('demo-setup') || p.scope!=='abstract';
     $('article').hidden=false;$('empty').hidden=true;
     $('scopeHint').textContent=(state.feed.model?'提问将发送节选至模型服务 · ':'本机摘录 · ')+scopeExplain[p.scope];
     localStorage.setItem('lastPaper',p.id);

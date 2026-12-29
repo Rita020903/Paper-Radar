@@ -29,6 +29,58 @@ _PROSE = {
     "finding": r"表明|显示|提升|提高|优于|降低|揭示|观察到|demonstrat|show[s]? |outperform|improv|achiev|reduc|increase|we find",
     "purpose": r"旨在|希望|关注|探讨|研究了|挑战|aim[s]? to|investigat|we study|challenge|seek to|we ask|we explore",
 }
+# arXiv supplies a single "Abstract" heading. Match rhetorical cues in each
+# sentence instead. A contrast ("however") alone does not establish a limitation.
+_ABSTRACT_CUES = {
+    "purpose": re.compile(
+        r"\b(?:we (?:study|address|explore|investigate|tackle|examine|ask|consider|focus on)|"
+        r"our (?:goal|objective)|aims? to|open problem|remains? .{0,30}challeng\w*|"
+        r"(?:existing|current|prior) .{0,70}(?:fail|struggle|lack|suffer)\w*)\b"),
+    "method": re.compile(
+        r"\b(?:we (?:propose|introduce|present|devise|develop|design|construct|build|combine|"
+        r"use|train|collect|adopt|formulate|fine-tune)\w*|"
+        r"(?:our|the proposed) (?:approach|method|framework|model|system|pipeline) "
+        r"(?:combines|uses|leverages|integrates|consists|relies|employs)|"
+        r"(?:is|are|was|were) (?:trained|constructed|built|collected) (?:via|using|on|with|from))\b"),
+    "finding": re.compile(
+        r"\b(?:we (?:find|observe|show|demonstrate|report|achieve)|"
+        r"(?:results?|experiments?|analysis|evaluation) .{0,28}(?:show|suggest|demonstrate|indicate|reveal|confirm)\w*|"
+        r"(?:achieves?|outperforms?|surpasses?|reduces?|improves?|increases?|yields?|attains?|reaches?|"
+        r"achieved|outperformed|reduced|improved|increased|decreased|dropped)|"
+        r"(?:accuracy|recall|precision|success rate|error rate) (?:of|was|is|rose|fell|reached))\b"),
+    "evidence": re.compile(
+        r"\b(?:experiment\w*|evaluat\w*|ablation\w*|benchmark\w*|we (?:tested|measured|compared)|"
+        r"results?|human stud(?:y|ies)|user stud(?:y|ies)|trials?)\b|\d\s*%"),
+    "limits": re.compile(
+        r"\b(?:limited to|restricted to|tested only|evaluated only|only (?:tested|evaluated)|"
+        r"(?:have|has|was|were) not (?:yet )?(?:been )?(?:tested|evaluated|validated)|"
+        r"(?:does|do|may|might|did) not (?:generalize|cover|extend|test|evaluate|apply|hold)|"
+        r"(?:our|this) .{0,40}(?:fails?|struggles?|cannot|limitation)|"
+        r"remains? (?:unclear|unknown|unexplored|untested)|"
+        r"further (?:work|research|evaluation) is (?:needed|required))\b"),
+}
+
+
+def _abstract_signal(intent, quote):
+    cue = _ABSTRACT_CUES[intent]
+    if re.search(_CJK, quote):
+        return 3 if re.search(_PROSE[intent], quote) else 0
+    if not cue.search(quote):
+        return 0
+    # A paper's motivation can describe an earlier method's failings, and
+    # a desired improvement or future experiment is not an observed result.
+    if intent == "limits" and re.search(r"\b(?:prior|previous|existing) (?:work|methods?|models?)\b", quote):
+        return 0
+    if intent == "evidence" and _ABSTRACT_CUES["limits"].search(quote):
+        return 0
+    if intent in {"finding", "evidence"} and re.search(
+            r"\b(?:aims? to|hope to|plan to|will|future work|propose to|could potentially)\b", quote):
+        return 0
+    if intent == "finding" and re.search(r"\b(?:to improve|to reduce|to increase)\b", quote) and not _numbers(quote):
+        return 0
+    return 3
+
+
 _FOLLOW = re.compile(
     r"还有|接着|继续|再说|详细|展开|更多|它|上述|这些|这个|刚才|前面|那么|为什么|"
     r"\b(?:it|its|they|their|that|those|these|this|more|else|why|continue|elaborate|expand)\b"
@@ -43,13 +95,15 @@ _FILLER = re.compile(
     r"细节|内容|一些|信息|分别|进行|得到|给出|提到|这么说|问了|"
     r"\b(?:a|an|the|do|does|did|is|are|was|were|has|have|had|can|could|would|"
     r"what|when|which|how|where|who|whose|there|and|or|of|for|to|by|on|in|with|from|about|as|at|"
-    r"paper|article|study|research|authors?|main|key|primary|major|used?|using|"
+    r"paper|article|study|research|authors?|main|key|primary|major|used?|using|additional|"
     r"please|give|tell|anything|other|me|you|explain|details?|provide|report(?:ed)?|say|work|imply)\b"
 )
 # A small, deliberately explicit cross-language vocabulary. Unmatched names,
 # acronyms and Chinese bigrams still participate in the same lexical search.
 _CONCEPTS = (
     "录制 录下 记录 拍摄 recorded recording", "小时 hour hours",
+    "智能体 agent agents", "机器人 robot robots robotics", "基准 benchmark benchmarks",
+    "成功率 success", "轨迹 trajectory trajectories", "场景 scene scenes scenarios",
     "样本 sample samples", "参与者 受试者 participant participants participated subjects people",
     "数据集 dataset datasets", "模型 model models", "准确率 accuracy", "精确率 precision",
     "召回率 recall", "翻译 translation", "视频 video videos", "语言 language languages",
@@ -108,6 +162,7 @@ def _question(text: str) -> tuple[str | None, set[str]]:
     # Strip linking words without weakening topic matches for named subgroups.
     text = re.sub(r"(?:上|中|下)的|(?:是|为)(?=多少)", " ", text)
     text = re.sub(r"为什么提出(?:这种)?方法", "研究动机", text)
+    text = re.sub(r"提出了?(?=什么方法|哪些方法)|\btackle(?:s|d)?\b", " ", text)
     intent = None
     for key, pattern in _INTENTS.items():
         if re.search(pattern, text):
@@ -152,9 +207,12 @@ def _rank(paper: dict, question: str, history: list[dict], *, require_all_topics
         name = "rt-?2" if key == "rt2" else key
         text = re.sub(r"(?<![a-z0-9])" + name + r"(?![a-z0-9])", " ", text)
     intent, terms = _question(text)
+    abstract = paper.get("scope") == "abstract"
+    extra_evidence = (abstract and intent == "evidence"
+                      and re.search(r"还有|更多|\b(?:other|more|additional)\b", text))
     continuation = not intent and not terms
     quantity = bool(_QUANTITY.search(text))
-    follow = bool(history and (_FOLLOW.search(text) or (quantity and continuation)))
+    follow = bool(history and (_FOLLOW.search(text) or extra_evidence or (quantity and continuation)))
     previous = [h["answer"] for h in history[-3:]] if follow else []
     prior_terms = set()
     if follow:
@@ -168,6 +226,8 @@ def _rank(paper: dict, question: str, history: list[dict], *, require_all_topics
     asks_kinds = re.search(r"(?:几|多少)[类种]", text)
     title_terms = _terms(_normalize(paper.get("title", "")))
     topics = terms - title_terms
+    # A number elsewhere in the abstract cannot replace the requested measure.
+    measures = terms & {"参与者", "数据集", "样本", "小时", "准确率", "基准", "语言", "任务", "成功率", "轨迹", "场景"}
     scored = []
     whole_notes = (paper.get("scope") == "notes" and
                    (require_all_topics or len(requested_numbers) > 1 or (intent != "evidence" and not terms and not quantity)))
@@ -182,13 +242,15 @@ def _rank(paper: dict, question: str, history: list[dict], *, require_all_topics
             if not whole_notes and re.search(_PROSE["finding"], quote):
                 signal += 1
         elif intent:
-            if re.search(_INTENTS[intent], heading):
+            if abstract:
+                signal = _abstract_signal(intent, quote)
+            elif re.search(_INTENTS[intent], heading):
                 signal = 6
             elif intent == "evidence" and re.search(_INTENTS["finding"], heading):
                 signal = 6
             elif re.search(_INTENTS[intent] + "|" + _PROSE[intent], quote):
                 signal = 3
-            if intent == "evidence" and signal and _numbers(quote):
+            if (intent == "evidence" or (abstract and intent == "finding")) and signal and _numbers(quote):
                 signal += 2
         seen = any(passage.quote in answer for answer in previous)
         score += signal
@@ -199,6 +261,8 @@ def _rank(paper: dict, question: str, history: list[dict], *, require_all_topics
         # number of participants alone cannot settle a named subgroup's size.
         if len(matches) < len(topics) * (1 if require_all_topics else 0.5):
             eligible = False
+        if "成本" in terms and "成本" not in words:
+            eligible = False
         if quantity or requested_numbers:
             numbers = _numbers(quote)
             if not numbers or requested_numbers - numbers:
@@ -208,7 +272,9 @@ def _rank(paper: dict, question: str, history: list[dict], *, require_all_topics
             elif quantity and not terms:
                 # Prefer actual comparisons over a lone date or sample count.
                 score += min(2, len(numbers) - 1)
-        if seen and not quantity and continuation:
+        if abstract and quantity and measures - words:
+            eligible = False
+        if seen and (extra_evidence or (not quantity and continuation)):
             eligible = False
         scored.append((eligible, score, passage))
     scored.sort(key=lambda row: (row[0], row[1]), reverse=True)
@@ -293,13 +359,19 @@ Use 1-3 citations. Copy quantities exactly. If evidence is insufficient return
 {"answer":"","citations":[]}."""
 
 
-def _model(paper, question, history, ranked):
+def request_data(paper, question, history, ranked):
     context = [p for _, _, p in ranked[:12]]
     data = {"title": paper.get("title", "")[:300], "question": question[:1000],
             "history": [{"question": h["question"][:500], "answer": h["answer"][:800]}
                         for h in history[-3:]],
             "passages": [{"id": p.id, "heading": p.heading[:160], "text": p.quote}
                          for p in context]}
+    return data
+
+
+def _model(paper, question, history, ranked):
+    context = [p for _, _, p in ranked[:12]]
+    data = request_data(paper, question, history, ranked)
     result = _complete({
         "model": os.environ["RADAR_MODEL"].strip(),
         "messages": [{"role": "system", "content": _SYSTEM},
@@ -308,6 +380,9 @@ def _model(paper, question, history, ranked):
     })
     reply = result["answer"]
     refs = result["citations"]
+    if reply == "" and refs == []:
+        # A deliberate abstention must never turn into a loosely related excerpt.
+        return dict(_local([], bool(re.search(_CJK, question))), abstained=True)
     if (not isinstance(reply, str) or not reply.strip() or len(reply) > 3000
             or not isinstance(refs, list) or not 1 <= len(refs) <= 3):
         raise ValueError("Missing answer or evidence")
@@ -323,6 +398,9 @@ def _model(paper, question, history, ranked):
             raise ValueError("Unverified source")
         citations.append({"id": match.id, "heading": match.heading, "quote": quote})
     cited_numbers = set().union(*(_numbers(c["quote"]) for c in citations))
+    if "成本" in _terms(_normalize(question)) and not any(
+            "成本" in _terms(_normalize(c["quote"])) for c in citations):
+        raise ValueError("Missing cost evidence")
     if re.search(r"\[[^\]]+\]", reply) or _numbers(reply) - cited_numbers:
         raise ValueError("Unverified references or quantities")
     return {"mode": "model", "answer": reply.strip(), "citations": citations}

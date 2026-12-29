@@ -158,3 +158,14 @@ html:lang(zh) .perspective p{font:15px/1.7 system-ui,sans-serif}
   .digest-mode .mission-controls{gap:6px}
   .digest-mode #lens{max-width:45vw}
 }
+
+/* Live lookup uses the same paper desk, with a denser tab bar on small screens. */
+#routes{flex-wrap:wrap;column-gap:clamp(10px,3vw,24px);row-gap:0}
+#editions>.link{margin-top:9px}
+.pick-copy>.link{margin-top:6px;font-size:14px}
+.pick-tools a.link{font:inherit;color:var(--wine);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:540px){
+  #routes button{font-size:13px}
+  #routes{justify-content:space-between}
+  .pick-tools a.link{font-size:13px}
+}

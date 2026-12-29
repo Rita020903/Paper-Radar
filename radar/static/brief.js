@@ -74,12 +74,37 @@
   chosen=activeTask=startTask;
   const online=!!$('demo-setup'), language=()=>Lang.en?'en':'zh';
   let watch=null, live=false, plan=false;
+  let discover=online && params.get('mission')==='live', webBatch=null, webDraft='robotics';
+  const webExamples=['robotics','GUI agents','machine translation','2005.11401'];
+  function switchMission(web,digest){
+    if(discover)webDraft=topic.value;
+    if(web!==discover)topic.value=web?webDraft:activeQuery;
+    discover=web;day=digest?1:0;translate();refresh();
+  }
   function toolbar(){
     const bar=$('routes');
-    const research=button(tr('Research question','研究任务'),()=>{day=0;translate();refresh()});
-    const replay=button(tr('Two-day digest','两天日报'),()=>{day=1;translate();refresh()});
-    pressed(research,!day);pressed(replay,!!day);
-    bar.replaceChildren(research,replay);
+    const research=button(tr('Research question','研究任务'),()=>switchMission(false,false));
+    const replay=button(tr('Two-day digest','两天日报'),()=>switchMission(false,true));
+    pressed(research,!day&&!discover);pressed(replay,!!day);
+    bar.replaceChildren(research);
+    if(online){
+      const browse=button(tr('Live arXiv','实时 arXiv'),()=>switchMission(true,false));
+      browse.dataset.live="";pressed(browse,discover);bar.append(browse);
+    }
+    bar.append(replay);
+    if(discover){
+      $('agentTitle').textContent=tr('Find new papers','发现新论文');
+      $('agentNote').textContent=tr('Search the arXiv DOI index via DataCite. New submissions can take time to appear. Follow-ups quote the abstract.',
+        '通过 DataCite 实时查找 arXiv 论文，最新投稿可能有索引延迟。连续追问直接引用摘要原句。');
+      topic.placeholder=tr('English topic, category or arXiv ID','英文主题、分类或 arXiv 编号');
+      topic.setAttribute('aria-label',topic.placeholder);
+      topic.value=webDraft;
+      run.textContent=tr('Search arXiv','检索 arXiv');
+      $('briefHeading').textContent=tr('Selected for you','为你选读');
+      $('sampleTasks').replaceChildren(...webExamples.map(term=>button(term,()=>{
+        topic.value=webDraft=term;submit();
+      })));
+    }
     $('mission').classList.toggle('digest-mode',!!day);
     $('sampleTasks').hidden=!!day;
     $('sampleGuide').hidden=!day;
@@ -165,6 +190,7 @@
         expand:tr('Try another query','换词补检')+' · '+s.term+' · '+s.found+tr(' matches',' 篇匹配'),
         passages:tr('Search passages after insufficient evidence','匹配不足，补查正文段落')+' · '+s.found+tr(' matches',' 篇匹配'),
         arxiv:'arXiv · '+s.term+' · '+(s.outcome?tr('Unavailable, kept local results','访问失败，保留本地结果'):s.found+tr(' retrieved, ',' 篇命中，')+s.added+tr(' added',' 篇新增')),
+        personal:tr('Personalize within this batch','本批次内排序')+' · '+s.topics+tr(' interests, ',' 个兴趣，')+s.found+tr(' ratings',' 条反馈'),
         planner:tr('Model planner','模型规划')+' · '+s.outcome,
         verify:tr('Check excerpts against their source','逐段核对引文')+' · '+s.found+' / '+s.total
       };
@@ -182,6 +208,16 @@
     host.replaceChildren(element('span',conclusion+(bounded?' · '+range:'')+(excluded.length?' · '+excluded.length+tr(' excluded',' 篇被排除'):'')),details);
     if(result.steps.some(s=>s.outcome==='unavailable'))host.prepend(element('strong',tr('arXiv unavailable. Local results only.','arXiv 暂不可用，仅显示本地结果。')));
     const ranks=$('editions');ranks.replaceChildren();
+    if(discover && webBatch){
+      const stamp=webBatch.asOf?new Date(webBatch.asOf).toLocaleString(language()==='en'?'en-GB':'zh-CN'):'';
+      const info=['arXiv · '+webBatch.via,webBatch.query,stamp,webBatch.cached?tr('Cached','缓存'):''].filter(Boolean).join('  /  ');
+      host.firstChild.textContent=info+(bounded?'  /  '+range:'');
+      if(webBatch.ids.length)ranks.append(button(tr('View all results','查看本次全部结果')+' ('+webBatch.ids.length+')',()=>{
+        const ids=webBatch.ids.filter(id=>state.feed.papers.some(p=>p.id===id));
+        if(!ids.length)return;
+        setView(false);resetList();state.tab='all';state.hits=ids;drawList();openPaper(ids[0],true);
+      },'link'));
+    }
     if(result.day===2){
       const first=['checklist','ego4d','visualwebarena'].map(id=>byId.get(id)).filter(p=>p.vote&&!state.feed.paused);
       const strip=element('div','','positions');
@@ -294,7 +330,7 @@
     $('agentLabel').textContent=tr('Research agent','论文研究助手');
     $('agentTitle').textContent=tr('What should I read?','今天想研究什么？');
     $('agentNote').textContent=$('demo-setup')
-      ?tr('Searches reading notes and your imports. Live arXiv sync is available locally.','检索内置导读与本次导入的材料。本机版可订阅 arXiv。')
+      ?tr('Search this tab’s library, or open Live arXiv to discover new papers.','检索本页导读和已导入材料。也可切到「实时 arXiv」查找新论文。')
       :tr('Scans your library. Use Interests to schedule daily arXiv updates.','检索个人论文库。在「兴趣设置」中可开启每日 arXiv 更新。');
     topic.placeholder=tr('Describe a research question or leave blank for your interests…','输入研究问题，或留空按兴趣推荐…');
     topic.setAttribute('aria-label',tr('Research question or topic','研究问题或主题'));
@@ -312,6 +348,10 @@
     setView(home());
   }
   function submit(){
+    if(discover){
+      if(!topic.value.trim()){topic.focus();return}
+      webDraft=topic.value.trim();refresh(true);return;
+    }
     activeTask=chosen;
     activeQuery=topic.value.trim();
     if(!activeQuery && (!state.feed?.topics.length || state.feed.paused)){
@@ -330,6 +370,32 @@
     run.disabled=$('digest').disabled=true;
     $('runStats').textContent=tr('Searching the library…','正在检索论文库…');
     try{
+      if(discover){
+        compare.disabled=true;
+        if(explicit){
+          $('runStats').textContent=tr('Looking up arXiv abstracts…','正在查找 arXiv 摘要…');
+          webBatch=null;
+          const result=await api('search',{query:webDraft});
+          state.feed=result.feed;drawList();
+          if(n!==version)return;
+          webBatch={ids:result.matched,query:result.query,added:result.added.length,via:result.via,
+            asOf:result.asOf,cached:result.cached,bounds:result.bounds,received:result.received};
+        }
+        if(!webBatch){
+          $('runStats').textContent=tr('Up to 8 abstracts · 3 picks','最多 8 篇摘要 · 精选 3 篇');
+          $('runLog').append(element('span',tr('Enter public search terms only. Your interests and ratings shape the order in this tab. No account required.',
+            '仅输入公开检索词。根据你的兴趣和反馈在本页排序，无需注册。')));
+          list.append(element('p',tr('Try robotics and mark the first paper “Show less”. Then ask the new top pick about its main findings.',
+            '试试 robotics，给第一篇点「少看这类」，再追问新排到首位的论文有哪些主要发现。'),'no-hits'));
+          return;
+        }
+        const result=await api('web-rank',{ids:webBatch.ids,query:webBatch.query});
+        if(n!==version)return;
+        if(webBatch.bounds)[result.steps[0].lower,result.steps[0].upper]=webBatch.bounds;
+        result.steps[1].added=webBatch.added;
+        result.scanned=webBatch.received;
+        last=result;render();return;
+      }
       const response=await api('agent',{query:day?'':activeQuery,lang:language(),day,
         live:explicit&&!online&&!day&&live,plan:explicit&&!online&&!day&&plan});
       if(response.added){
@@ -340,7 +406,16 @@
       last=response;
       render();
     }catch(e){
-      if(n===version)$('runStats').textContent=e.message;
+      if(n===version){
+        $('runStats').textContent=e.message;
+        if(discover){
+          list.append(button(tr('Retry search','重试检索'),submit,'link'));
+          if(/v[1-9]\d*$/.test(webDraft))list.append(button(tr('Try without a version','改查不带版本号的记录'),()=>{
+            topic.value=webDraft=webDraft.replace(/v[1-9]\d*$/,'');submit();
+          },'link'));
+          list.append(button(tr('Read the library','阅读已有材料'),()=>switchMission(false,false),'link'));
+        }
+      }
     }finally{if(n===version)run.disabled=false}
   }
   async function inspect(id,citation){
@@ -379,7 +454,7 @@
       if(last.excluded.length)list.append(button(tr('Review excluded titles ↑','查看排除原因 ↑'),()=>{
         const d=$('runLog').querySelector('details');d.open=true;d.scrollIntoView({block:'center'});
       },'link'));
-      list.append(element('p',tr('No matching papers in this library. Change the topic or add a paper.','当前论文库没有匹配材料。可以换个主题或添加论文。'),'no-hits'));
+      list.append(element('p',discover?tr('No abstracts found. Try a shorter English phrase or an arXiv ID.','没有找到摘要。可以试试更短的英文关键词或 arXiv 编号。'):tr('No matching papers in this library. Change the topic or add a paper.','当前论文库没有匹配材料。可以换个主题或添加论文。'),'no-hits'));
       return;
     }
     picks.forEach((item,i)=>{
@@ -387,17 +462,35 @@
       if(!p)return;
       const row=element('article','','pick');
       const content=element('div','','pick-copy');
-      const labels=[...new Set([...item.tags.map(label),...item.keywords])].slice(0,2);
-      const reasons=[...new Set([...labels,...item.interests.map(label)])].join(' · ');
+      const labels=[...new Set([...item.tags.map(label),...item.keywords])].slice(0,discover?3:2);
+      const reasons=(discover&&item.interests.length ? item.interests.map(label) : [...new Set([...labels,...item.interests.map(label)])]).join(' · ');
       const reason=item.interests.length?tr('Your interests','你的兴趣'):tr('Match','匹配');
       content.append(element('div',[[p.venue,p.year].filter(Boolean).join('  '),reasons?reason+' · '+reasons:'',!state.feed.paused&&p.vote? (p.vote===1?tr('Upvoted','已喜欢'):tr('Lower priority','已降低优先级')):''].filter(Boolean).join('   /   '),'match'));
       const title=element('h3');
       title.append(button(p.title,()=>inspect(p.id)));
       content.append(title,element('p',!item.citation?tr('No supporting excerpt in this source. Try a different question or add material.',
         '这份材料未提供直接证据。请换个问题或补充原文。'):last.fact||item.tags.length===0?item.citation.quote:summary(p),'finding'));
+      if(discover && item.citation){
+        const paragraph=content.lastChild;
+        const full=paragraph.textContent;
+        if(full.length>340){
+          const short=full.slice(0,337)+'…';
+          paragraph.textContent=short;
+          const expand=button(tr('Read abstract','展开摘要'),()=>{
+            const more=paragraph.textContent===short;
+            paragraph.textContent=more?full:short;
+            expand.textContent=more?tr('Collapse','收起摘要'):tr('Read abstract','展开摘要');
+          },'link');
+          content.append(expand);
+        }
+      }
       const tools=element('div','','pick-tools');
       tools.append(button(tr('Ask this paper →','追问这篇 →'),()=>inspect(p.id),'discuss'));
       if(item.citation)tools.append(button(tr('Check evidence','核对证据'),()=>inspect(p.id,item.citation),'check-source'));
+      if(discover){
+        const link=element('a',tr('Original paper ↗','论文原文 ↗'),'link');
+        link.href=p.source;link.rel='noopener noreferrer';link.target='_blank';tools.append(link);
+      }
       const saved=button(p.saved?tr('Saved','已收藏'):tr('Save','收藏'),()=>vote(p,{saved:!p.saved},saved));
       saved.prepend(icon('bookmark'));pressed(saved,p.saved);tools.append(saved);
       if(!state.feed.paused){
@@ -415,7 +508,7 @@
   $('digest').onclick=()=>{
     if(!last)return;
     const clean=s=>String(s||'').replace(/[\r\n]+/g,' ').replace(/([\\`*_{}\[\]()<>#!|~])/g,'\\$1');
-    const lines=['# Paper Radar','',clean(day?$('briefHeading').textContent:activeQuery||state.feed.topics.map(label).join(', ')),clean($('runLog').firstChild.textContent),''];
+    const lines=['# Paper Radar','',clean(discover?webBatch.query:day?$('briefHeading').textContent:activeQuery||state.feed.topics.map(label).join(', ')),clean($('runLog').firstChild.textContent),''];
     for(const item of last.picks){
       const p=state.feed.papers.find(p=>p.id===item.id);
       if(!item.citation){
@@ -436,7 +529,7 @@
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
   };
   $('mission').onsubmit=e=>{e.preventDefault();submit()};
-  topic.oninput=()=>{chosen=null};
+  topic.oninput=()=>{if(discover)webDraft=topic.value;else chosen=null};
   topic.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('mission').requestSubmit()}};
   lens.onchange=render;
   $('libraryLink').onclick=()=>{setView(!home());if(!home())drawList();window.scrollTo(0,0)};
@@ -451,6 +544,7 @@
   });
   window.addEventListener('interestschange',()=>{
     if(home()){
+      if(discover){refresh();return}
       day=0;translate();
       chosen=activeTask=state.feed.topics.length&&!state.feed.paused?3:0;
       topic.value=activeQuery=tr(...tasks[chosen][1]);refresh();
