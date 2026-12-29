@@ -2,6 +2,7 @@
 
 window.PortfolioEnglish = {
   labels: {
+    "发表年份（选填）": "Publication year (optional)",
     "Paper Radar · 论文阅读与追问": "Paper Radar · Read and discuss papers",
     "查看阅读模式与隐私说明": "Reading mode and privacy",
     "本机检索": "Local search",

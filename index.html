@@ -5,23 +5,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper Radar · 论文阅读与追问</title>
-<link rel="icon" href="./radar/static/logo.svg?v=5c1faac5a1ec9365">
-<link rel="stylesheet" href="./radar/static/style.css?v=5c1faac5a1ec9365">
-<link rel="stylesheet" href="./radar/static/language.css?v=5c1faac5a1ec9365">
-    <script defer src="./radar/static/en.js?v=5c1faac5a1ec9365"></script>
-    <script defer src="./radar/static/language.js?v=5c1faac5a1ec9365"></script>
-<link rel="stylesheet" href="./demo/browser.css?v=5c1faac5a1ec9365">
-<script defer src="./demo/adapter.js?v=5c1faac5a1ec9365"></script>
-<script id="demo-setup" defer src="./demo/browser.js?v=5c1faac5a1ec9365" data-pkg="radar" data-files="radar/__init__.py radar/brief.py radar/qa.py radar/ranking.py radar/server.py radar/sources.py radar/store.py radar/papers.json radar/notes.en.json demo/dispatch.py demo/adapter.py" data-audio="no"></script>
-<script defer src="./demo/tour.js?v=5c1faac5a1ec9365"></script>
+<link rel="icon" href="./radar/static/logo.svg?v=af94ad215b0a2556">
+<link rel="stylesheet" href="./radar/static/style.css?v=af94ad215b0a2556">
+<link rel="stylesheet" href="./radar/static/language.css?v=af94ad215b0a2556">
+    <script defer src="./radar/static/en.js?v=af94ad215b0a2556"></script>
+    <script defer src="./radar/static/language.js?v=af94ad215b0a2556"></script>
+<link rel="stylesheet" href="./demo/browser.css?v=af94ad215b0a2556">
+<script defer src="./demo/adapter.js?v=af94ad215b0a2556"></script>
+<script id="demo-setup" defer src="./demo/browser.js?v=af94ad215b0a2556" data-pkg="radar" data-files="radar/__init__.py radar/agent.py radar/brief.py radar/constraints.py radar/qa.py radar/ranking.py radar/server.py radar/sources.py radar/store.py radar/watch.py radar/papers.json radar/notes.en.json demo/dispatch.py demo/adapter.py" data-audio="no"></script>
+<script defer src="./demo/tour.js?v=af94ad215b0a2556"></script>
 
-    <script defer src="./radar/static/app.js?v=5c1faac5a1ec9365"></script>
-    <link rel="stylesheet" href="./radar/static/brief.css?v=5c1faac5a1ec9365">
-    <script defer src="./radar/static/brief.js?v=5c1faac5a1ec9365"></script>
+    <script defer src="./radar/static/app.js?v=af94ad215b0a2556"></script>
+    <link rel="stylesheet" href="./radar/static/brief.css?v=af94ad215b0a2556">
+    <script defer src="./radar/static/brief.js?v=af94ad215b0a2556"></script>
 </head>
 <body class="briefing">
 <header>
- <div class="brand"><img src="./radar/static/logo.svg?v=5c1faac5a1ec9365" alt="" width="30" height="30">Paper Radar</div>
+ <div class="brand"><img src="./radar/static/logo.svg?v=af94ad215b0a2556" alt="" width="30" height="30">Paper Radar</div>
  <button id="libraryLink" translate="no">Library</button>
  <div class="group">
         <span id="demo-label" translate="no"></span><div class="language-switch"></div>
@@ -90,14 +90,23 @@
       </div>
       <div id="agentNote"></div>
     </div>
+    <nav id="routes"></nav>
     <form id="mission">
+      <p id="sampleGuide" hidden></p>
       <textarea id="topic" maxlength="240" rows="2"></textarea>
       <div class="mission-controls">
         <label><span id="roleLabel"></span><select id="lens"></select></label>
+        <div id="dailyButtons" hidden></div>
         <button id="scan" class="primary" disabled></button>
       </div>
     </form>
     <div id="sampleTasks"></div>
+    <div id="network" hidden>
+      <label><input type="checkbox" id="live"><span id="liveLabel"></span></label>
+      <label id="planOpt" hidden><input type="checkbox" id="plan"><span id="planLabel"></span></label>
+      <p id="sharing"></p>
+      <div id="watchBox"></div>
+    </div>
     <section id="report" aria-labelledby="briefHeading">
       <div class="report-rule">
         <h2 id="briefHeading"></h2>
@@ -105,6 +114,8 @@
         <button id="compare" aria-expanded="false" aria-controls="evidencePane" disabled></button>
         <button id="digest" class="link" disabled></button>
       </div>
+      <div id="runLog" aria-live="polite"></div>
+      <div id="editions"></div>
       <div id="evidencePane" hidden>
         <form id="compareForm">
           <label id="acrossLabel" for="across"></label>
@@ -141,6 +152,7 @@
  </form>
  <form id="paste" hidden>
   <label>论文标题<input id="localTitle" maxlength="300" required></label>
+  <label>发表年份（选填）<input id="localYear" type="number" min="1900" max="2099" placeholder="2026"></label>
   <label>来源链接（选填，arXiv 或 DOI）<input id="localSource" maxlength="500" type="url"></label>
   <label>正文或节选<textarea id="localText" maxlength="200000" required rows="6" placeholder="段落间留一行空行，引用将定位到相应段落。最多 20 万字符。"></textarea></label>
   <div class="group"><input type="file" id="file" accept=".txt,.md,text/plain,text/markdown" aria-label="选择本地纯文本文件"></div>

@@ -2,6 +2,7 @@
 import re
 
 from . import qa
+from .constraints import split_years, eligible
 
 # Match research questions in either language to concepts in the starter notes.
 # Imported papers benefit from the same expansion through their title and summary.
@@ -23,7 +24,9 @@ ALIASES = {
     "whisper": "whisper|speech|语音", "visualwebarena": "browser|web|网页",
 }
 IGNORE = set("what how the and for can you who use does are about with why papers paper studies research "
-             "find show read which best study recent help should need our from results into using more".split())
+             "find show read which best study recent help should need our from results into using more "
+             "only published publication during between within after before year recommend newer since "
+             "latest articles article relevant give please just about restrict limited than were".split())
 
 
 def contains(text, expression):
@@ -44,11 +47,15 @@ def compare(db, uid, ids, question):
                        for pid in ids]}
 
 
-def scan(db, uid, query, lang):
+def scan(db, uid, query, lang, *, snapshot=None, bounds=None, limit=3):
     """Return up to three grounded picks. An explicit task can search beyond subscriptions."""
     if lang not in ("en", "zh"):
         raise ValueError("Unsupported language")
-    feed = db.feed(uid)
+    feed = snapshot if snapshot is not None else db.feed(uid)
+    query, start, end = split_years(query)
+    lower, upper = bounds or (start, end)
+    dated = (lower, upper) != (0, 9999)
+    excluded = []
     paused = feed["paused"]
     goal = query.strip().lower()
     terms = [t for t in CONCEPTS if contains(goal, CONCEPTS[t])]
@@ -70,18 +77,21 @@ def scan(db, uid, query, lang):
             continue
         if goal and not (tags or keywords or phrase or special):
             continue
-        if not goal and (paused or (subscribed and pid not in priority)):
+        if not goal and not dated and (paused or (subscribed and pid not in priority)):
+            continue
+        if not eligible(p, lower, upper):
+            excluded.append(pid)
             continue
         personal = [t for t in p["topics"] if t in subscribed]
         score = 3*len(tags) + min(3, len(keywords)) + 6*special + 10*phrase
         if not paused:
             score += 1.5 * priority.get(pid, 0) + 4 * p["vote"]
-        if not goal and subscribed:
+        if not goal and not dated and subscribed:
             score = priority[pid]
         hits.append((score, dict(id=pid, tags=tags, keywords=keywords[:3], interests=personal)))
     hits.sort(key=lambda pair: -pair[0])
     results = []
-    for _, item in hits[:3]:
+    for _, item in hits[:limit]:
         p = db.detail(uid, item["id"])
         sections = (p.get("sections_en") if lang == "en" else None) or p["sections"]
         if p["scope"] == "notes":
@@ -89,7 +99,10 @@ def scan(db, uid, query, lang):
         else:
             section = max(sections, key=lambda s: sum(
                 term in s["text"].lower() for term in item["keywords"]))
+        text = section["text"]
+        first = min((i for term in item["keywords"] if (i := text.lower().find(term)) >= 0), default=0)
+        start = max(0, first - 100)
         item["citation"] = dict(id=section["id"], heading=section["heading"],
-                                quote=section["text"][:500])
+                                quote=text[start:start+500])
         results.append(item)
-    return dict(scanned=len(feed["papers"]), matched=len(hits), picks=results)
+    return dict(scanned=len(feed["papers"]), matched=len(hits), picks=results, excluded=excluded)

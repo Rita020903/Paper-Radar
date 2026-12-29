@@ -2,7 +2,13 @@
 
 **[Live demo](https://rita020903.github.io/Paper-Radar/?lang=en)** · [60-second tour](https://rita020903.github.io/Paper-Radar/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/Rita020903/) · [Download source](https://github.com/Rita020903/Paper-Radar/archive/refs/heads/main.zip)
 
-**Give a research agent a question and a reader.** Paper Radar searches your library, selects up to three papers and prepares a brief you can export. Change the reader to see what a data collector, processor or buyer might do with the same finding.
+**What should I read today, and what evidence would change my decision?** Paper Radar checks a research question against your library, tries a second search when evidence is missing and builds a brief with up to three papers. You can inspect each step, challenge a finding and follow the quote back to its source.
+
+[**Try the two-day digest**](https://rita020903.github.io/Paper-Radar/?lang=en&tour=1&mission=digest) · [Run 21 evaluation cases](evaluate_agent.py) · [Inspect the controller](radar/agent.py)
+
+1. Mark CheckList **Show less**. Open **Day 2**. Compare your top three with the unchanged team list and undo the vote. The arrivals are simulated from 11 notes. Your ranking is recalculated each time.
+2. Switch to **Research question**. Try “Only robotics papers published after 2025”. The starter library has no eligible result. Check why RT-2 was excluded.
+3. Ask “What is the annotation budget for Ego4D?” The agent checks the material and reports missing evidence. Try “How many hours were recorded in Ego4D?” to see a supported answer.
 
 [![Paper Radar research agent with a multilingual evaluation question, a ranked reading brief and a suggested action for the data collector.](docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Paper-Radar/?lang=en)
 
@@ -40,11 +46,19 @@ python3 run.py
 
 On Windows use `py -3 run.py`. Visit [http://127.0.0.1:8731](http://127.0.0.1:8731). Stop with Ctrl+C. Use `--port 8732` to change the port or `--data PATH` to move the private data directory.
 
+## Run a daily research task
+
+Enter a topic such as `GUI agents since 2024` in **Research question**. Choose **Start daily arXiv watch** and confirm. Each reader can keep one active watch. The local Python service checks for work every minute, even with the browser closed. It looks for new records once per local day, retries source failures after 30 minutes and keeps the latest result in **Refresh inbox**. **Stop watch** cancels future checks. No emails or team messages are sent. For a single lookup, select **Also search arXiv on this run** instead.
+
+The [controller](radar/agent.py) enforces publication dates and deduplicates titles. If the first pass falls short it can try a synonym or search inside up to 60 documents. It verifies the excerpt against the saved passage before returning it. A matching quote can still be irrelevant. Check the original paper when the distinction matters.
+
+**Optional planning.** Configure the model below and select **Use configured model if evidence is missing**. This sends the query and retrieval trace to that endpoint for at most two decisions. The planner may suggest library keywords, request a passage search or stop. It cannot enable external search or change the date filter. Invalid responses fall back to local rules. The default agent and daily watch run without a model.
+
 ## Build your own library
 
 1. Choose **Interests**. Pick broad topics or enter up to three comma-separated English phrases such as `agent evaluation, data quality`. Select **Save settings**. **For you** shows the reason for each recommendation. Click **Interested** or **Show less** to adjust priority. Click again to undo.
 2. Use **Add paper** to add an arXiv ID, URL or search phrase. Try `2005.11401`. **Get full HTML** saves a separate prose snapshot when available. Tables, figures and formulas may be incomplete. **Local text** accepts pasted text or a UTF-8 TXT or Markdown file up to 200,000 characters. Separate paragraphs with blank lines. No PDF parsing.
-3. **Refresh** cycles through one interest per click, fetching up to eight recent submissions. Optional daily updates run on activation and once per local day while the page is visible. Closing the page stops the scheduler. The pause checkbox keeps your selections.
+3. **Refresh** cycles through one interest per click, fetching up to eight recent submissions. Optional daily updates run on activation and once per local day while the page is visible. Closing the page stops these interest updates. The separately confirmed daily watch above continues while the Python service runs. The pause checkbox keeps your selections.
 4. Built-in citations point to the reading notes in the language of your question. Use **Original paper** to check the publication itself. Export up to 60 recent turns per document from its **⋯** menu.
 
 ## What leaves the computer when running locally?
@@ -68,8 +82,12 @@ The server binds to loopback. Reader data is stored unencrypted in `.radar/radar
 ## Test
 
 ```sh
-python3 -m unittest discover -v
+python3 evaluate_agent.py
+python3 evaluate_agent.py --json
+python3 -m unittest discover -s tests -v
 ```
+
+The [offline evaluation](evaluate_agent.py) prints results by group and exits with a failure code on any regression. It checks target hit@3 (6 prompts), exact excerpts with an expected detail (2), abstention (4), date boundaries (4), search recovery (2) and feedback isolation or reversal (3). Hit@3 asks whether one labelled target appears in the first three. The 21 cases are fixed development checks. They cannot establish real-world accuracy or measure a hosted model.
 
 Tests use local fixtures, temporary databases and a loopback model stub. No external account is needed. See [Contributing](CONTRIBUTING.md) for the code map. Linked papers and imported documents remain subject to their own terms.
 

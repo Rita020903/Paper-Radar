@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from . import brief, qa, sources
+from . import agent, brief, qa, sources, watch
 from .ranking import TOPICS, apply_keywords, query_for
 from .store import Library, encode
 
@@ -37,6 +37,13 @@ class RadarServer(ThreadingHTTPServer):
         self.locks = [threading.Lock() for _ in range(64)]
         super().__init__(("127.0.0.1", port), Handler)
         self.cookie = f"paper_radar_{self.server_port}"
+        self.scheduler = watch.Scheduler(self.library)
+        self.scheduler.start()
+
+    def server_close(self):
+        if hasattr(self, "scheduler"):
+            self.scheduler.stop.set()
+        super().server_close()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -126,11 +133,19 @@ class Handler(BaseHTTPRequestHandler):
         if self.command == "GET":
             if route == "feed":
                 return self.feed()
+            if route == "watch":
+                return {"watch":watch.read(db,uid)}
             if route == "detail":
                 pid = string(data.get("id"), 160)
                 paper = apply_keywords(db.detail(uid, pid), db.settings(uid)[0])
                 return dict(paper=paper, history=db.history(uid, pid))
             return None
+        if route == "agent":
+            return agent.run(db,uid,string(data.get("query",""),240,True),data.get("lang","en"),
+                             day=data.get("day",0),live=data.get("live",False),plan=data.get("plan",False))
+        if route == "watch":
+            goal = string(data.get("query"),240,True)
+            return {"watch":watch.configure(db,uid,goal,data.get("lang","en"))}
         if route == "brief":
             return brief.scan(db, uid, string(data.get("query", ""), 240, True), data.get("lang", "en"))
         if route == "compare":
@@ -168,6 +183,12 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("请至少选择一个有效主题。")
             paper = sources.from_text(string(data.get("title"), 300), string(data.get("text"), 200000),
                                       list(dict.fromkeys(topics)), string(data.get("source", ""), 500, True))
+            year = data.get("year", 0)
+            if type(year) is not int or year and not 1900 <= year <= 2099:
+                raise ValueError("Year must be between 1900 and 2099.")
+            if year:
+                paper["year"] = year
+                paper["id"] += "-" + str(year)
             added = db.add(uid, [paper])
             return dict(feed=self.feed(), added=added, id=paper["id"])
         if route not in {"feedback", "clear", "delete", "chat", "full"}:
@@ -178,6 +199,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.feed()
         if route == "full":
             paper = sources.full_text(db.detail(uid, pid))
+            year = data.get("year", 0)
+            if type(year) is not int or year and not 1900 <= year <= 2099:
+                raise ValueError("Year must be between 1900 and 2099.")
+            if year:
+                paper["year"] = year
+                paper["id"] += "-" + str(year)
             added = db.add(uid, [paper])
             return dict(feed=self.feed(), added=added, id=paper["id"])
         lock = self.server.locks[hash((uid, pid)) % len(self.server.locks)]

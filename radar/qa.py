@@ -49,6 +49,7 @@ _FILLER = re.compile(
 # A small, deliberately explicit cross-language vocabulary. Unmatched names,
 # acronyms and Chinese bigrams still participate in the same lexical search.
 _CONCEPTS = (
+    "录制 录下 记录 拍摄 recorded recording", "小时 hour hours",
     "样本 sample samples", "参与者 受试者 participant participants participated subjects people",
     "数据集 dataset datasets", "模型 model models", "准确率 accuracy", "精确率 precision",
     "召回率 recall", "翻译 translation", "视频 video videos", "语言 language languages",
@@ -56,7 +57,7 @@ _CONCEPTS = (
     "标注 annotation annotations", "训练 train training trained", "基线 baseline baselines",
     "词错误率 词错率 wer", "比率 rate rates",
     "性能 performance", "错误 error errors", "任务 task tasks", "实验 experiment experiments",
-    "图像 image images", "成本 cost costs", "偏差 偏见 bias", "规模 size", "资金 funding",
+    "图像 image images", "成本 预算 价格 采购价 费用 花费 cost costs budget price prices", "偏差 偏见 bias", "规模 size", "资金 funding",
 )
 _ALIASES = {term: group.split()[0] for group in _CONCEPTS for term in group.split()}
 _CJK = r"[\u3400-\u9fff]+"
@@ -145,6 +146,11 @@ def _passages(paper: dict, whole_notes: bool):
 
 def _rank(paper: dict, question: str, history: list[dict], *, require_all_topics=False):
     text = _normalize(question)
+    # Digits in a named study are identifiers, not requested measurements.
+    if paper.get("scope") == "notes" and paper.get("id"):
+        key = re.escape(paper["id"].casefold())
+        name = "rt-?2" if key == "rt2" else key
+        text = re.sub(r"(?<![a-z0-9])" + name + r"(?![a-z0-9])", " ", text)
     intent, terms = _question(text)
     continuation = not intent and not terms
     quantity = bool(_QUANTITY.search(text))

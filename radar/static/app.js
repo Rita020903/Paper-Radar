@@ -401,7 +401,7 @@ $('paste').onsubmit=e=>{
   e.preventDefault();$('importError').textContent='';
   withBusy(e.submitter||$('paste').querySelector('.primary'),async()=>{
     const r=await api('import',{title:$('localTitle').value,text:$('localText').value,
-      topics:selected('importTopics'),source:$('localSource').value});
+      year:Number($('localYear').value),topics:selected('importTopics'),source:$('localSource').value});
     $('importModal').close();$('paste').reset();state.tab='all';resetList();feed(r.feed);
     openPaper(r.id,true);tell(r.added.length?'已导入本机。':'材料已存在，保留原主题和对话。');
   });

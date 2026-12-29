@@ -30,6 +30,14 @@ def configure(app):
 
 
 def handle(method, path, params, body):
+    if path == "/api/agent":
+        try:
+            data = json.loads(body)
+        except (ValueError, RecursionError):
+            data = None
+        if not isinstance(data, dict) or data.get("plan") or data.get("live"):
+            return 403, "application/json", b'{"error":"This demo runs offline."}'
+        return None
     if path in {"/api/search", "/api/sync", "/api/daily", "/api/full"}:
         message = "Use the local app for live arXiv access. 请在本机版中使用 arXiv 联网检索。"
         return 403, "application/json", json.dumps({"error": message}).encode()

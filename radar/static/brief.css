@@ -118,3 +118,43 @@ html:lang(zh) .perspective p{font:15px/1.7 system-ui,sans-serif}
   header #preferences,header #add{padding-inline:5px!important;font-size:12px}
   body>header #libraryLink{font-size:12px}
 }
+
+/* The mission and its evidence live on the same page. */
+#routes{display:flex;gap:24px;margin-top:18px;border-bottom:1px solid var(--edge)}
+#routes button{padding:6px 0;border-bottom:3px solid transparent;font-size:14px;color:var(--muted);border-radius:0}
+#routes button[aria-pressed=true]{color:var(--wine);border-color:var(--wine);font-weight:650}
+#routes+#mission{margin-top:12px}
+#sampleGuide{font-size:16px;margin:1px 0 14px;color:var(--ink)}
+#mission.digest-mode{margin-bottom:21px}
+.advance,.watch-button{color:#fff;background:var(--wine);padding:9px 16px;border-radius:5px}
+.advance:hover,.watch-button:hover{background:#711b17}
+#runLog{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;justify-content:space-between;font-size:13px;color:var(--muted);padding:10px 0 0;overflow-wrap:anywhere}
+#runLog details[open]{width:100%;background:#f8f1e3;padding:10px 14px}
+#runLog summary,.rank-link,.watch-title{color:var(--wine);cursor:pointer;font-weight:600}
+#runLog ol{padding:0 20px;margin:8px 0}
+#runLog li{padding:2px 0}
+#editions:not(:empty){margin-top:12px;padding:15px;background:#f8f2e6;border-left:3px solid var(--wine)}
+.positions>div{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:6px;padding:4px 0}
+.positions>div+div{border-top:1px solid var(--edge)}
+.rank-link,.watch-title{justify-content:start;white-space:normal;text-align:left;overflow-wrap:anywhere;padding:4px 0;min-height:32px}
+.rank-link:hover,.watch-title:hover{text-decoration:underline}
+#editions p,#sharing{font-size:13px;color:var(--muted);margin:6px 0}
+.vote-note,#watchBox{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;font-size:13px;overflow-wrap:anywhere}
+#watchBox p,.watch-title{width:100%}
+#network{margin-bottom:20px}
+#network label{display:inline-flex;align-items:center;gap:7px;margin-right:18px}
+#network input{accent-color:var(--wine)}
+#dailyButtons,.advance,.watch-button{font-size:14px}
+@media(max-width:685px){
+  #routes{margin-top:10px}
+  #routes button{min-height:38px}
+  #sampleGuide{font-size:14px}
+  #editions:not(:empty){padding:10px}
+  .positions>div{grid-template-columns:repeat(3,1fr);font-size:12px}
+  .positions strong{grid-column:1/-1}
+  .rank-link{display:block;min-width:0;word-break:break-word}
+  #runLog{font-size:12px}
+  .advance{padding:9px;font-size:13px}
+  .digest-mode .mission-controls{gap:6px}
+  .digest-mode #lens{max-width:45vw}
+}
