@@ -35,7 +35,7 @@ def handle(method, path, params, body):
         return 403, "application/json", json.dumps({"error": message}).encode()
     # New server actions must be checked before being exposed in the demo.
     if path not in {
-        "/api/feed", "/api/detail", "/api/settings", "/api/feedback", "/api/chat",
+        "/api/brief", "/api/compare", "/api/feed", "/api/detail", "/api/settings", "/api/feedback", "/api/chat",
         "/api/clear", "/api/delete", "/api/import",
     }:
         return 404, "application/json", b'{"error":"Unknown demo route"}'

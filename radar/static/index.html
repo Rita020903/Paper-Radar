@@ -10,10 +10,13 @@
     <script defer src="/en.js"></script>
     <script defer src="/language.js"></script>
     <script defer src="/app.js"></script>
+    <link rel="stylesheet" href="/brief.css">
+    <script defer src="/brief.js"></script>
 </head>
-<body>
+<body class="briefing">
 <header>
  <div class="brand"><img src="/logo.svg" alt="" width="30" height="30">Paper Radar</div>
+ <button id="libraryLink" translate="no">Library</button>
  <div class="group">
         <div class="language-switch"></div>
   <button id="mode" class="plain mode" title="查看阅读模式与隐私说明">本机检索</button>
@@ -21,7 +24,7 @@
   <button id="add" class="primary"><i data-icon="plus"></i>添加论文</button>
  </div>
 </header>
-<main>
+<main id="library" hidden>
  <aside id="sidebar" aria-label="个人论文库">
   <div class="side-head">
    <div class="flex"><h2>我的论文库 <span id="total"></span></h2><button id="sync" class="link"><i data-icon="refresh"></i>更新订阅</button></div>
@@ -71,6 +74,43 @@
    </div>
   </div>
  </section>
+</main>
+<main id="brief" translate="no">
+  <div class="paper-desk">
+    <div class="desk-head">
+      <div>
+        <div id="agentLabel" class="rubric"></div>
+        <h1 id="agentTitle"></h1>
+      </div>
+      <div id="agentNote"></div>
+    </div>
+    <form id="mission">
+      <textarea id="topic" maxlength="240" rows="2"></textarea>
+      <div class="mission-controls">
+        <label><span id="roleLabel"></span><select id="lens"></select></label>
+        <button id="scan" class="primary" disabled></button>
+      </div>
+    </form>
+    <div id="sampleTasks"></div>
+    <section id="report" aria-labelledby="briefHeading">
+      <div class="report-rule">
+        <h2 id="briefHeading"></h2>
+        <span id="runStats" role="status"></span>
+        <button id="compare" aria-expanded="false" aria-controls="evidencePane" disabled></button>
+        <button id="digest" class="link" disabled></button>
+      </div>
+      <div id="evidencePane" hidden>
+        <form id="compareForm">
+          <label id="acrossLabel" for="across"></label>
+          <div id="checks"></div>
+          <input id="across" required maxlength="240" autocomplete="off">
+          <button id="compareSubmit" type="submit" class="primary"></button>
+        </form>
+        <div id="answers" aria-live="polite"></div>
+      </div>
+      <div id="shortlist"></div>
+    </section>
+  </div>
 </main>
 <dialog id="settingsModal">
  <div class="flex"><h2>个人订阅</h2><button class="icon-btn close" aria-label="关闭"><i data-icon="close"></i></button></div>

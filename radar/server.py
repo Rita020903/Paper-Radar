@@ -8,12 +8,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from . import qa, sources
+from . import brief, qa, sources
 from .ranking import TOPICS, apply_keywords, query_for
 from .store import Library, encode
 
 STATIC = Path(__file__).with_name("static")
 ASSETS = {
+    "/brief.js": ("brief.js", "text/javascript"),
+    "/brief.css": ("brief.css", "text/css"),
     "/language.js": ("language.js", "text/javascript"),
     "/language.css": ("language.css", "text/css"),
     "/en.js": ("en.js", "text/javascript"),
@@ -129,6 +131,10 @@ class Handler(BaseHTTPRequestHandler):
                 paper = apply_keywords(db.detail(uid, pid), db.settings(uid)[0])
                 return dict(paper=paper, history=db.history(uid, pid))
             return None
+        if route == "brief":
+            return brief.scan(db, uid, string(data.get("query", ""), 240, True), data.get("lang", "en"))
+        if route == "compare":
+            return brief.compare(db, uid, data.get("ids"), string(data.get("question"), 240))
         if route == "settings":
             db.configure(uid, data.get("topics"), data.get("paused", False),
                          data.get("keywords", []), data.get("daily", False))

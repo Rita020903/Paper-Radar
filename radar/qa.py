@@ -54,6 +54,7 @@ _CONCEPTS = (
     "召回率 recall", "翻译 translation", "视频 video videos", "语言 language languages",
     "测试 test tests testing", "评估 评测 evaluation evaluate evaluated",
     "标注 annotation annotations", "训练 train training trained", "基线 baseline baselines",
+    "词错误率 词错率 wer", "比率 rate rates",
     "性能 performance", "错误 error errors", "任务 task tasks", "实验 experiment experiments",
     "图像 image images", "成本 cost costs", "偏差 偏见 bias", "规模 size", "资金 funding",
 )
@@ -81,6 +82,7 @@ def _numbers(text: str) -> set[str]:
 
 
 def _terms(text: str) -> set[str]:
+    text = re.sub(r"\bword[ -]error[ -]rates?\b", "wer", text)
     words = set()
     if re.search(r"(?:\d|[一二三四五六七八九十百千万两])\s*人", text):
         words.add("参与者")
@@ -102,6 +104,8 @@ def _question(text: str) -> tuple[str | None, set[str]]:
     text = re.sub(r"(\d+)\s*个?人(?!数)", r"\1 参与者 ", text)
     text = re.sub(r"(?:多少|几)个?人参与(?:了)?(?:实验|测试|研究)?", "多少 参与者", text)
     text = re.sub(r"(?:实验|参与|样本)?人数|(?:多少|几)个?人", "多少 参与者", text)
+    # Strip linking words without weakening topic matches for named subgroups.
+    text = re.sub(r"(?:上|中|下)的|(?:是|为)(?=多少)", " ", text)
     text = re.sub(r"为什么提出(?:这种)?方法", "研究动机", text)
     intent = None
     for key, pattern in _INTENTS.items():
@@ -139,7 +143,7 @@ def _passages(paper: dict, whole_notes: bool):
                     yield _Passage(section["id"], section["heading"], quote)
 
 
-def _rank(paper: dict, question: str, history: list[dict]):
+def _rank(paper: dict, question: str, history: list[dict], *, require_all_topics=False):
     text = _normalize(question)
     intent, terms = _question(text)
     continuation = not intent and not terms
@@ -160,7 +164,7 @@ def _rank(paper: dict, question: str, history: list[dict]):
     topics = terms - title_terms
     scored = []
     whole_notes = (paper.get("scope") == "notes" and
-                   (len(requested_numbers) > 1 or (intent != "evidence" and not terms and not quantity)))
+                   (require_all_topics or len(requested_numbers) > 1 or (intent != "evidence" and not terms and not quantity)))
     for passage in _passages(paper, whole_notes):
         heading, quote = _normalize(passage.heading), _normalize(passage.quote)
         words = _terms(heading + " " + quote)
@@ -185,7 +189,9 @@ def _rank(paper: dict, question: str, history: list[dict]):
         # Separate eligibility from rank. A familiar heading or a shared title
         # alone cannot answer an unrelated, specific question.
         eligible = bool(signal if intent else words & terms)
-        if topics and len(matches) / len(topics) < 0.5:
+        # A comparison cannot explain a partial match. A passage about the
+        # number of participants alone cannot settle a named subgroup's size.
+        if len(matches) < len(topics) * (1 if require_all_topics else 0.5):
             eligible = False
         if quantity or requested_numbers:
             numbers = _numbers(quote)
@@ -316,14 +322,28 @@ def _model(paper, question, history, ranked):
     return {"mode": "model", "answer": reply.strip(), "citations": citations}
 
 
+def _reading_copy(paper: dict, chinese: bool) -> dict:
+    """Use bilingual notes where available. Imports retain their original text."""
+    if not chinese and paper.get("sections_en"):
+        return dict(paper, sections=paper["sections_en"])
+    return paper
+
+
+def best_citation(paper: dict, question: str) -> dict | None:
+    """One standalone excerpt. Never call the chat model or consult prior turns."""
+    paper = _reading_copy(paper, bool(re.search(_CJK, question)))
+    ranked = _rank(paper, question, [], require_all_topics=True)
+    if not ranked:
+        return None
+    eligible, _, passage = ranked[0]
+    return passage.citation() if eligible else None
+
+
 def answer(paper: dict, question: str, history: list[dict]) -> dict:
     """Discuss a single document using its ordered sections and same-paper turns."""
     question = question.strip()
     chinese = bool(re.search(_CJK, question))
-    # Keep direct quotes in the language of the question for bilingual starters.
-    # Imported documents always retain their original text.
-    if not chinese and paper.get("sections_en"):
-        paper = dict(paper, sections=paper["sections_en"])
+    paper = _reading_copy(paper, chinese)
     ranked = _rank(paper, question, history) if question else []
     local = _local(ranked, chinese)
     if not ranked or not os.environ.get("RADAR_MODEL", "").strip():

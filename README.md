@@ -2,25 +2,27 @@
 
 **[Live demo](https://rita020903.github.io/Paper-Radar/?lang=en)** · [60-second tour](https://rita020903.github.io/Paper-Radar/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/Rita020903/) · [Download source](https://github.com/Rita020903/Paper-Radar/archive/refs/heads/main.zip)
 
-Build a personal reading list from your research interests and feedback. Ask follow-up questions about one paper at a time and open the passage behind each answer.
+**Give a research agent a question and a reader.** Paper Radar searches your library, selects up to three papers and prepares a brief you can export. Change the reader to see what a data collector, processor or buyer might do with the same finding.
 
-[![Paper Radar shows the CheckList paper, a question about its main findings and a clickable passage summarizing Table 4.](docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Paper-Radar/?lang=en)
+[![Paper Radar research agent with a multilingual evaluation question, a ranked reading brief and a suggested action for the data collector.](docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Paper-Radar/?lang=en)
 
-**What do 13.5 and 5.8 measure?** Open *CheckList*, choose **Main findings** and click the quoted passage. The reading note separates the number of tests designed from the number of bugs reported.
+**Try Embodied AI.** Switch **Data collector** to **Data buyer** and compare the suggested action for Ego4D. Open **Compare evidence** and choose **Limitations**. Check the highlighted passage in each note and export the brief with the comparison. Choose **Ask this paper** to continue the discussion with citations.
+
+Cross-paper questions search each text separately, flag missing evidence and leave the individual conversations untouched. The [search rules](radar/brief.py) use topic matches, keywords, subscriptions and feedback. The role suggestions are [handwritten prompts](radar/static/brief.js), separate from the evidence. Imported papers get general review questions. The sample citations point to bilingual reading notes. Check the linked originals before citing a result.
 
 > The demo runs Python and SQLite in your browser using Pyodide. Reloading resets the sample workspace. Run locally for live arXiv search, subscription updates, optional model calls and a persistent library.
 
-## How I arrived at this reader
+## From daily digest to personal research agent
 
 **One paper, three decisions.** I built a daily research digest that searched conference and journal papers on human data collection. I wrote the analysis around the people who would use it. A collector might ask which scenes to record next, a processor which labels to check and a customer whether the data covers their use case. The [role-based prototype](examples/prototype/) lets you switch those perspectives while the research summary stays fixed.
 
 **From a shared digest to individual reading.** In a later AI quality project, I worked on topic subscriptions, personal feedback and follow-up questions about a selected paper. I wanted readers to be able to skip one article without losing the topic or rearranging the team's list.
 
-**The public rebuild.** I made those decisions easy to test in a personal library. Explicit interests determine eligibility, a reversible vote adjusts [ranking](radar/ranking.py) immediately and **All** keeps its original order. Each paper has its own discussion. The reader points back to the text behind each answer. The demo uses public reading notes and sends no team messages.
+**The public rebuild.** I made those decisions easy to test in a personal library. In **For you**, explicit interests determine eligibility, a reversible vote adjusts [ranking](radar/ranking.py) immediately and **All** keeps its original order. Each paper has its own discussion. The reader points back to the text behind each answer. The demo uses public reading notes and sends no team messages.
 
-## Check both decisions
+## Test personalization and follow-ups
 
-1. Under **Interests**, choose **Model evaluation** and **Agents**, then **Save settings**. In the fresh sample library, use **Show less** on **VisualWebArena**. **OSWorld** should move to the top of **For you** while **All** stays in order. Click **Show less** on VisualWebArena again to undo.
+1. Open **My library**. Under **Interests**, choose **Model evaluation** and **Agents**, then **Save settings**. In the fresh sample library, use **Show less** on **VisualWebArena**. **OSWorld** should move to the top of **For you** while **All** stays in order. Click **Show less** on VisualWebArena again to undo.
 2. Open **CheckList** and ask “What are the main findings?” followed by “What numbers support this?” Click the quote. In the [English note](radar/notes.en.json), **13.5** and **5.8** are average numbers of tests designed by the assisted and unaided groups. The bug counts appear alongside them. Check [Table 4 in the paper](https://aclanthology.org/2020.acl-main.442/) before reusing either figure.
 3. Ask about a different paper and return through **Discussed**. The CheckList conversation should still be there with its own citations. See the [follow-up test](tests/test_languages.py).
 

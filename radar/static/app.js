@@ -148,6 +148,7 @@ function changeTab(tab){
 }
 function feed(f){
   state.feed=f;
+  window.dispatchEvent(new Event("librarychange"));
   $('mode').textContent=f.model?'模型问答':'本机检索';
   $('modeInfo').textContent=f.model?
     '模型问答已配置。每次提问会向你配置的模型服务发送当前标题、问题、最多 12 段检索内容与最近 3 轮本篇问答。返回的摘句需要在材料中找到，校验不能保证全部推理正确。异常时改用本机检索。':
@@ -183,7 +184,10 @@ $('back').onclick=()=>document.body.classList.remove('reading');
 $('mode').onclick=()=>$('info').showModal();
 
 async function openPaper(id, mobile){
-  if (mobile) document.body.classList.add('reading');
+  if (mobile) {
+    window.dispatchEvent(new Event("showreader"));
+    document.body.classList.add('reading');
+  }
   if (id===state.id && state.paper) {refreshMarks();return}
   if(state.id)drafts.set(state.id,$('question').value);
   const n=++state.generation;
@@ -323,7 +327,9 @@ $('apply').onclick=async()=>{
     const keywords=$('terms').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);
     const f=await api('settings',{topics:selected('topicChoices'),paused,keywords,daily:$('daily').checked});
     updateError='';
-    $('settingsModal').close();feed(f);changeTab(!paused&&f.topics.length?'forYou':'all');
+    $('settingsModal').close();feed(f);
+    window.dispatchEvent(new Event("interestschange"));
+    changeTab(!paused&&f.topics.length?'forYou':'all');
     document.body.classList.remove('reading');
     tell(paused?'已暂停推荐，兴趣已保留。':f.topics.length?'已按兴趣更新推荐。':'已清空兴趣。');
     updateDaily();
