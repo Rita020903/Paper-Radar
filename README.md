@@ -1,12 +1,26 @@
 # Paper Radar
 
-**[Try the live demo](https://rita020903.github.io/Paper-Radar/)** · [中文](README.zh-CN.md) · [Download source](https://github.com/Rita020903/Paper-Radar/archive/refs/heads/main.zip)
+**[Live demo](https://rita020903.github.io/Paper-Radar/?lang=en)** · [60-second tour](https://rita020903.github.io/Paper-Radar/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/AI-QA-Lab/portfolio/) · [Download source](https://github.com/Rita020903/Paper-Radar/archive/refs/heads/main.zip)
 
-Choose a research interest and rate a paper to change the order of your recommendations. Open **CheckList**, ask about its main findings and follow up for numbers. Each quote links to its source passage.
+**What should I read today, and which sentence supports the claim I want to share?** Try a recommendation, then ask a follow-up about **CheckList** and open the cited passage.
 
 > The demo runs Python and SQLite in your browser using Pyodide. Reloading resets the sample workspace. Run locally for live arXiv search, subscription updates, optional model calls and a persistent library.
 
-Paper Radar explains recommendations and links follow-up answers to exact passages. The local version can check arXiv daily. The interface starts in English. Use **EN / 中文** to switch languages. The browser remembers your choice. All 11 starter notes support English and Chinese questions. Imported text and saved citations stay in their original language.
+## How I arrived at this reader
+
+**One paper, three decisions.** I built a daily research digest that searched conference and journal papers on human data collection. I wrote the analysis around the people who would use it. A collector might ask which scenes to record next, a processor which labels to check and a customer whether the data covers their use case. The [role-based prototype](examples/prototype/) lets you switch those perspectives while the research summary stays fixed.
+
+**From a shared digest to individual reading.** In a later AI quality project, I worked on topic subscriptions, personal feedback and follow-up questions about a selected paper. I wanted readers to be able to skip one article without losing the topic or rearranging the team's list.
+
+**The public rebuild.** I made those decisions easy to test in a personal library. Explicit interests determine eligibility, a reversible vote adjusts [ranking](radar/ranking.py) immediately and **All** keeps its original order. Each paper has its own discussion. The reader points back to the text behind each answer. The demo uses public reading notes and sends no team messages.
+
+## Check both decisions
+
+1. Under **Interests**, choose **Model evaluation** and **Agents**, then **Save settings**. In the fresh sample library, use **Show less** on **VisualWebArena**. **OSWorld** should move to the top of **For you** while **All** stays in order. Click **Show less** on VisualWebArena again to undo.
+2. Open **CheckList** and ask “What are the main findings?” followed by “What numbers support this?” Click the quote. In the [English note](radar/notes.en.json), **13.5** and **5.8** are average numbers of tests designed by the assisted and unaided groups. The bug counts appear alongside them. Check [Table 4 in the paper](https://aclanthology.org/2020.acl-main.442/) before reusing either figure.
+3. Ask about a different paper and return through **Discussed**. The CheckList conversation should still be there with its own citations. See the [follow-up test](tests/test_languages.py).
+
+The local version can check arXiv daily. The interface starts in English. Use **EN / 中文** to switch languages. The browser remembers your choice. All 11 starter notes support English and Chinese questions. Imported text and saved citations stay in their original language.
 
 [Implementation notes](docs/design.md) · [MIT license](LICENSE)
 
@@ -22,13 +36,12 @@ python3 run.py
 
 On Windows use `py -3 run.py`. Visit [http://127.0.0.1:8731](http://127.0.0.1:8731). Stop with Ctrl+C. Use `--port 8732` to change the port or `--data PATH` to move the private data directory.
 
-## Try it
+## Build your own library
 
-1. Choose **Interests**. Pick broad topics or enter up to three comma-separated English phrases such as `agent evaluation, data quality`. Save with **Save settings**. **For you** shows your ranked list and the reason for each match.
-2. **Interested** and **Show less** raise or lower priority. Click again to undo. **All** always shows the library in its original order.
-3. Open CheckList. Ask “What are the main findings?” and then “What numbers support this?” Click an excerpt to see its context. Built-in citations point to the reading notes in the language of your question. Use **Original paper** to check the publication itself.
-4. In the local app, use **Add paper** to add an arXiv ID, URL or search phrase. Try `2005.11401`. **Get full HTML** saves a separate prose snapshot when available. Tables, figures and formulas may be incomplete. **Local text** accepts pasted text or a UTF-8 TXT or Markdown file up to 200,000 characters. Separate paragraphs with blank lines. No PDF parsing.
-5. In the local app, **Refresh** cycles through one interest per click, fetching up to eight recent submissions. Optional daily updates run on activation and once per local day while the page is visible. Closing the page stops the scheduler. The pause checkbox keeps your selections. **Discussed** returns to previous conversations. Export up to 60 recent turns per document from its **⋯** menu.
+1. Choose **Interests**. Pick broad topics or enter up to three comma-separated English phrases such as `agent evaluation, data quality`. Select **Save settings**. **For you** shows the reason for each recommendation. Click **Interested** or **Show less** to adjust priority. Click again to undo.
+2. Use **Add paper** to add an arXiv ID, URL or search phrase. Try `2005.11401`. **Get full HTML** saves a separate prose snapshot when available. Tables, figures and formulas may be incomplete. **Local text** accepts pasted text or a UTF-8 TXT or Markdown file up to 200,000 characters. Separate paragraphs with blank lines. No PDF parsing.
+3. **Refresh** cycles through one interest per click, fetching up to eight recent submissions. Optional daily updates run on activation and once per local day while the page is visible. Closing the page stops the scheduler. The pause checkbox keeps your selections.
+4. Built-in citations point to the reading notes in the language of your question. Use **Original paper** to check the publication itself. Export up to 60 recent turns per document from its **⋯** menu.
 
 ## What leaves the computer when running locally?
 
