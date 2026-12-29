@@ -1,6 +1,6 @@
 # Paper Radar
 
-**[Live demo](https://rita020903.github.io/Paper-Radar/?lang=en)** · [60-second tour](https://rita020903.github.io/Paper-Radar/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/AI-QA-Lab/portfolio/) · [Download source](https://github.com/Rita020903/Paper-Radar/archive/refs/heads/main.zip)
+**[Live demo](https://rita020903.github.io/Paper-Radar/?lang=en)** · [60-second tour](https://rita020903.github.io/Paper-Radar/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/Rita020903/) · [Download source](https://github.com/Rita020903/Paper-Radar/archive/refs/heads/main.zip)
 
 **What should I read today, and which sentence supports the claim I want to share?** Try a recommendation, then ask a follow-up about **CheckList** and open the cited passage.
 

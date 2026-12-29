@@ -1,6 +1,6 @@
 # Paper Radar
 
-**[在线体验](https://rita020903.github.io/Paper-Radar/?lang=zh)** · [一分钟导览](https://rita020903.github.io/Paper-Radar/?lang=zh&tour=1) · [English](README.md) · [个人作品集](https://rita020903.github.io/AI-QA-Lab/portfolio/?lang=zh) · [下载源码](https://github.com/Rita020903/Paper-Radar/archive/refs/heads/main.zip)
+**[在线体验](https://rita020903.github.io/Paper-Radar/?lang=zh)** · [一分钟导览](https://rita020903.github.io/Paper-Radar/?lang=zh&tour=1) · [English](README.md) · [个人作品集](https://rita020903.github.io/Rita020903/?lang=zh) · [下载源码](https://github.com/Rita020903/Paper-Radar/archive/refs/heads/main.zip)
 
 **今天该读哪篇论文？想把结论分享给同事时，哪句话能支持它？** 试着调整推荐顺序，再围绕 **CheckList** 追问，点开引文核对上下文。
 
