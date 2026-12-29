@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Radar · 从论文到工作建议</title>
+<style>
+:root{
+  --bg:#f6f7fa;--paper:#fff;--ink:#252935;--muted:#626b7a;--line:#e1e5ed;
+  --accent:#3558c8;--soft:#edf1fb;--accent-line:#c6d2f1;--accent-ink:#294698;
+  --warn:#825724;--warn-soft:#f9f4ea;--bad:#9f3940;--bad-soft:#fbf0f1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--accent)}
+main,header>div{width:min(1120px,92%);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+header>div,.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div{justify-content:space-between;min-height:64px;padding:13px 0}
+.brand{font-size:16px;font-weight:550}
+.brand svg,.brand .symbol{width:30px;height:30px;background:var(--ink);color:white;border-radius:6px;flex-shrink:0}
+.brand .symbol{display:grid;place-items:center;font-size:12px;font-weight:500}
+header small{color:var(--muted);font-size:12px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(22px,3vw,26px);line-height:1.35;margin-bottom:5px;font-weight:400}
+h2{font-size:16px;line-height:1.4;font-weight:500}
+h3{font-size:15px;font-weight:500}
+strong,b{font-weight:560}
+main{padding:24px 0 36px}
+button,select{font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:6px;cursor:pointer;padding:7px 12px;min-height:34px}
+button:hover:not(:disabled),select:hover{border-color:var(--accent)}
+button[aria-pressed=true]{color:var(--accent);background:var(--soft);border-color:var(--accent-line);font-weight:500}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(pointer:coarse){button,select{min-height:42px}}
+.split{justify-content:space-between}
+h2{font-size:clamp(19px,2.4vw,23px);overflow-wrap:anywhere}
+.row,.split,.tabs{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.note,small,footer{color:var(--muted);font-size:13px}
+.panel{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:18px}
+#preferences{padding:14px 18px;margin-top:16px}
+#preferences .row{gap:7px}
+#preferences button{font-size:13px;padding:6px 12px}
+#preferences button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent-line)}
+#preferences button[aria-pressed=true]:before{content:"✓ ";font-weight:bold}
+#reason{margin-top:7px}
+.grid{display:grid;grid-template-columns:minmax(260px,32%) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+aside{padding:14px;background:#f2f3f5;border:1px solid var(--line);border-radius:8px}
+aside>.split{margin:0 0 10px}
+#shelf{display:grid;gap:9px}
+#shelf button{display:block;text-align:left;line-height:1.5;padding:13px 15px;border:1px solid var(--line);border-radius:8px;position:relative}
+#shelf button[aria-pressed=true]{background:var(--soft);border-color:var(--accent-line);color:var(--accent-ink);border-inline-start:3px solid var(--accent);padding-inline-start:13px}
+#shelf b{font-size:14px;display:block;margin:4px 0}
+#shelf small{font-size:12px;display:block;font-weight:450}
+#shelf .msg{color:var(--accent)}
+article.panel{padding:22px 24px}
+.pub{color:var(--accent);font-size:13px;font-weight:550}
+a{color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.meta{margin-bottom:10px}
+#summary{margin-top:15px}
+#citation{margin:7px 0 12px}
+.divider{margin:17px 0;border-top:1px solid var(--line)}
+#roles{gap:6px;margin:10px 0}
+#roles button{padding:6px 12px}
+#action{background:var(--soft);color:var(--ink);padding:13px 15px;border-radius:8px}
+details{margin-top:15px}
+summary{cursor:pointer;font-size:14px;font-weight:550}
+#boundary{color:var(--muted);font-size:14px;margin:9px 0}
+#feedback button{padding:6px 12px;font-size:13px}
+#reset{border:none;padding:4px;color:var(--accent);background:transparent;font-size:13px}
+#result{font-size:13px;color:var(--muted);margin-top:7px}
+footer{margin-top:18px}
+[hidden]{display:none!important}
+@media(max-width:790px){.grid{grid-template-columns:1fr}#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}#shelf button{padding:10px}#shelf b{font-size:14px}article.panel{padding:15px}.tabs{gap:6px}header .note{font-size:12px}.head{gap:5px 15px}.grid{gap:13px}main{padding-top:20px}#roles button{padding:7px 9px}.panel{padding:12px}#preferences{padding:12px}}
+@media(max-width:390px){#shelf{grid-template-columns:1fr}#shelf button{padding:8px 12px}#shelf b{margin:2px 0}#shelf small{font-size:12px}button{font-size:13px;padding:7px 10px}}
+</style><link rel="stylesheet" href="../../radar/static/language.css"><script defer src="en.js"></script><script defer src="../../radar/static/language.js"></script>
+<header><div class="head"><div class="brand"><span class="symbol" aria-hidden="true">PR</span>Paper Radar</div><div class="note">公开论文选读　/　4 篇固定样本 · 本地演示</div><div class="language-switch"></div></div></header>
+<main>
+<div class="split"><div><h1>同一篇论文，谁能用得上？</h1><p class="note">切换阅读视角，比较三方能采取的下一步行动。</p></div>
+<div class="tabs" role="group" aria-label="阅读模式"><button id="team">团队选读</button><button id="mine">个人订阅</button></div></div>
+<section id="preferences" class="panel" hidden>
+ <div class="split"><div id="topics" class="row" role="group" aria-label="关注的主题"></div><button id="reset">重置偏好</button></div>
+ <p id="reason" class="note"></p>
+</section>
+<div class="grid">
+<aside><div class="split"><h3 id="listTitle">团队选读</h3><small id="count" aria-live="polite"></small></div><div id="shelf"></div></aside>
+<article id="page" class="panel">
+<div class="split meta"><span class="pub" id="pub"></span><a id="source" target="_blank" rel="noopener noreferrer">核对论文原文 ↗</a></div>
+<h2 id="title" lang="en"></h2>
+<p id="citation" class="note"></p>
+<h3>论文报告了什么</h3>
+<p id="summary"></p>
+<div class="divider"></div>
+<div class="split"><h3>如果由我来落地</h3><small>应用建议 · 独立撰写</small></div>
+<div class="tabs" id="roles" role="group" aria-label="阅读角色"><button>采集供应商</button><button>数据处理方</button><button>数据需求方</button></div>
+<p id="action" aria-live="polite"></p>
+<details id="questions"><summary>追问示例 · 这篇论文没能证明什么？</summary><p id="boundary"></p></details>
+<div id="personal" hidden>
+<div class="divider"></div>
+<div class="split"><h3>下次想多看这类内容吗？</h3><div id="feedback" class="row" role="group" aria-label="个人阅读反馈"><button data-vote="1">多看这类</button><button data-vote="-1">少看这类</button><button data-vote="0">撤销</button></div></div>
+<p id="result" role="status"></p>
+</div>
+</article>
+<div class="panel" id="empty" hidden>当前未选择主题。勾选任一兴趣后查看推荐，或切回团队选读。</div>
+</div>
+<footer>研究说明依据各论文摘要整理。角色建议与追问示例为预写内容。排序仅在当前页面生效，不联网检索、不发送消息。只有点击原文链接才会打开出版方页面。</footer>
+</main>
+<script>
+const papers=[
+ {id:'ego',short:'第一视角视频如何覆盖不同场景',title:'Ego4D: Around the World in 3,000 Hours of Egocentric Video',pub:'CVPR · 2022',authors:'Grauman et al.',tags:['场景采集','数据记录'],url:'https://openaccess.thecvf.com/content/CVPR2022/papers/Grauman_Ego4D_Around_the_World_in_3000_Hours_of_Egocentric_Video_CVPR_2022_paper.pdf#page=1',
+ abstract:'作者介绍了一个跨地点、跨日常活动的第一视角视频数据集及配套基准，也说明了参与者同意和去标识化等采集安排。',
+ actions:['把拍摄清单按地点与活动交叉排列。先检查哪些活动从未出现，再决定下一批去哪里补采。','把活动、场所和可用模态分成独立字段。对于没有声音的片段，明确记录缺失，不要让它混进音频评测。','先写出产品真正要覆盖的使用情境，再要求交付方提供分情境的分布。单看总时长无法回答覆盖是否足够。'],
+ limit:'采集范围广不能证明你的目标场景已被覆盖。要判断能否迁移，仍需列出目标活动并逐项对照。'},
+ {id:'mqm',short:'译文质量判断为何会出现分歧',title:'Experts, Errors, and Context: A Large-Scale Study of Human Evaluation for Machine Translation',pub:'TACL · 2021',authors:'Freitag et al.',tags:['译文质量','模型评测'],url:'https://aclanthology.org/2021.tacl-1.87/',
+ abstract:'研究让专业译者在完整文档语境里标注两组语言对的翻译错误。研究得到的系统排序与原先众包评估的结果明显不同。',
+ actions:['采集连续动作时保留前后顺序。只交一条孤立的“把它放回去”，复核人可能不知道“它”指什么。','把争议译文连同上下文放进复核页。分别记录动作遗漏、对象替换和语序偏差，保留复核依据。','先用同一批样本对齐错误定义。分开观察哪些改动会影响任务完成，哪些只是表达偏好。'],
+ limit:'评审人员、评价方式和上下文都可能改变结果。这项比较不能单独证明，仅补充上下文就能让你的项目准确率提升多少。'},
+ {id:'check',short:'从总体分数下钻到具体行为',title:'Beyond Accuracy: Behavioral Testing of NLP Models with CheckList',pub:'ACL · 2020',authors:'Ribeiro et al.',tags:['模型评测','译文质量'],url:'https://aclanthology.org/2020.acl-main.442/',
+ abstract:'作者提出把语言能力和测试类型组合起来，系统检查具体行为。论文在多个自然语言处理任务上展示了如何发现整体分数难以揭露的问题。',
+ actions:['采集成对示例。两条指令只改一个方向词，其他元素尽量保持一致，方便定位问题。','为左右、先后和否定各建一小组回归样本。升级后查看哪些旧错误消失，哪些正确样本又退步了。','把产品不能接受的错误写成行为要求，例如不能把“禁止进入”翻译成“请进入”。要求逐项报告验证结果。'],
+ limit:'一个能力点测试通过，不能代表真实输入的整体表现。成对测试可以帮助定位原因，仍需使用独立代表性样本验证。'},
+ {id:'data',short:'怎样交代数据来自哪里、适合谁',title:'Data Statements for Natural Language Processing: Toward Mitigating System Bias and Enabling Better Science',pub:'TACL · 2018',authors:'Bender & Friedman',tags:['数据记录','场景采集'],url:'https://aclanthology.org/Q18-1041/',
+ abstract:'论文提出以数据声明记录语言材料的来源与适用背景，帮助研究者界定可以推广到哪些人群和使用场景。',
+ actions:['在采集前说明材料来自哪些使用情境、有哪些明确排除项。优先记录汇总信息，减少不必要的个人属性。','在每批数据旁附一份简短说明，列出语言范围、筛选步骤与已知缺口。新旧批次之间注明变化。','检查训练材料是否覆盖实际用户的语言环境。遇到缺失时，明确限制对外的效果承诺并安排验证。'],
+ limit:'提供了数据声明并不意味着偏差已经消除。它可以暴露证据缺口，实际影响仍需要针对目标人群评测。'}
+];
+const $=id=>document.getElementById(id),topics=[...new Set(papers.flatMap(p=>p.tags))];
+let personal=false,role=0,active='ego',chosen=new Set(['译文质量','模型评测']),votes=new Map();
+function text(id,t){$(id).textContent=t}
+function press(btn,yes){btn.setAttribute('aria-pressed',String(yes))}
+function button(label,click){let btn=document.createElement('button');btn.textContent=label;btn.onclick=click;return btn}
+function ranking(){
+ if(!personal)return papers.map(p=>({p,why:'团队选读 · 固定顺序'}));
+ const items=[];
+ for(const p of papers){
+   const hit=p.tags.filter(t=>chosen.has(t)); if(!hit.length)continue;
+   const bonus=papers.filter(other=>other.tags[0]===p.tags[0]).reduce((sum,other)=>sum+(votes.get(other.id)||0),0);
+   items.push({p,points:hit.length+bonus,why:hit.join(' / ')+(bonus>0?' · 反馈上调':bonus<0?' · 反馈下调':'')});
+ }
+ return items.sort((a,b)=>b.points-a.points);
+}
+function draw(){
+ $('preferences').hidden=$('personal').hidden=!personal;
+ press($('team'),!personal);press($('mine'),personal);
+ text('listTitle',personal?'我的推荐':'团队选读');
+ text('reason','按订阅标签取并集。每个匹配标签计 1 分，同一主主题的正、负反馈分别加、减 1 分。同分按团队顺序。');
+ [...$('topics').children].forEach((b,i)=>press(b,chosen.has(topics[i])));
+ const list=ranking();
+ if(!list.find(it=>it.p.id===active))active=list[0]?.p.id||'';
+ text('count',list.length+' 篇');
+ $('shelf').replaceChildren();
+ for(const {p,why} of list){
+  const el=button('',()=>{if(active!==p.id)$('questions').open=false;active=p.id;draw()});
+  press(el,p.id===active);
+  const meta=document.createElement('small'),name=document.createElement('b'),msg=document.createElement('small');
+  meta.textContent=p.pub;name.textContent=p.short;msg.textContent=why;msg.className='msg';
+  el.append(meta,name,msg);$('shelf').append(el);
+ }
+ $('page').hidden=!list.length;$('empty').hidden=!!list.length;if(!list.length)return;
+ const p=list.find(it=>it.p.id===active).p;
+ text('pub',p.pub);text('title',p.title);$('source').href=p.url;text('citation',p.authors+'　·　主主题 '+p.tags[0]+'　·　关联 '+p.tags[1]);
+ text('summary',p.abstract);text('action',p.actions[role]);text('boundary',p.limit);
+ [...$('roles').children].forEach((b,i)=>press(b,i===role));
+ const vote=votes.get(active)||0;
+ [...$('feedback').children].forEach(b=>press(b,vote!==0&&Number(b.dataset.vote)===vote));
+ text('result',(vote===0?'尚未对本文反馈。':(vote>0?'已增加':'已降低')+'「'+p.tags[0]+'」的排序权重。')+' 这篇文章当前排第 '+(list.findIndex(it=>it.p.id===active)+1)+'。反馈不会取消订阅。');
+}
+function switchMode(on){personal=on;active='';$('questions').open=false;draw()}
+$('mine').onclick=()=>switchMode(true);$('team').onclick=()=>switchMode(false);
+topics.forEach(t=>$('topics').append(button(t,()=>{chosen.has(t)?chosen.delete(t):chosen.add(t);active='';$('questions').open=false;draw()})));
+[...$('roles').children].forEach((b,i)=>b.onclick=()=>{role=i;draw()});
+[...$('feedback').children].forEach(b=>b.onclick=()=>{const v=Number(b.dataset.vote);if(v)votes.set(active,v);else votes.delete(active);draw()});
+$('reset').onclick=()=>{chosen=new Set(['译文质量','模型评测']);votes.clear();active='';$('questions').open=false;draw()};
+draw()
+</script>
+</html>

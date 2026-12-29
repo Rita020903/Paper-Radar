@@ -1,0 +1,403 @@
+[
+  {
+    "id": "checklist",
+    "title": "Beyond Accuracy: Behavioral Testing of NLP Models with CheckList",
+    "authors": "Ribeiro et al.",
+    "year": 2020,
+    "venue": "ACL",
+    "source": "https://aclanthology.org/2020.acl-main.442/",
+    "scope": "notes",
+    "topics": [
+      "evaluation",
+      "language"
+    ],
+    "summary": "把否定、换名等现象拆成测试，能发现总体准确率掩盖的错误。",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "研究问题",
+        "text": "把「我喜欢这部电影」改成「我不喜欢这部电影」，情感判断应该随之改变。测试集总分很高的模型，遇到这样的改动时表现稳定吗？"
+      },
+      {
+        "id": "s2",
+        "heading": "方法",
+        "text": "CheckList 把语言能力与三类测试交叉排列。最小功能测试检查简单例子，不变性测试检查无关改动，方向性测试检查预测分数是否按预期变化。"
+      },
+      {
+        "id": "s3",
+        "heading": "主要发现",
+        "text": "18 人参与了重复问题识别模型的测试。表 4 中，使用能力清单和模板的组平均设计 13.5 项测试，报告 6.2 个严重度至少为 3 的缺陷。未获辅助的组分别为 5.8 项和 2.2 个。"
+      },
+      {
+        "id": "s4",
+        "heading": "证据边界",
+        "text": "这场两小时的实验只要求参与者设计最小功能测试。测试数量衡量的是测试设计产出，不能据此推算真实用户遇到错误的频率。"
+      }
+    ]
+  },
+  {
+    "id": "ego4d",
+    "title": "Ego4D: Around the World in 3,000 Hours of Egocentric Video",
+    "authors": "Grauman et al.",
+    "year": 2022,
+    "venue": "CVPR",
+    "source": "https://arxiv.org/abs/2110.07058",
+    "scope": "notes",
+    "topics": [
+      "vision",
+      "datasets",
+      "audio"
+    ],
+    "summary": "用文字从第一视角视频中找片段时，VSLNet 的首选片段命中率只有 2.80%（交并比 0.5）。",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "研究问题",
+        "text": "问「我刚才把钥匙放哪儿了」时，模型得在一段不断移动的第一视角录像里找到关键时刻。怎样同时评测回忆往事、理解眼前动作和预测下一步的能力？"
+      },
+      {
+        "id": "s2",
+        "heading": "方法",
+        "text": "来自 9 个国家的 931 名佩戴者录下了 3,670 小时的日常活动。团队设计了情景记忆、手与物体交互、视听对话、社交互动和活动预测五类任务。"
+      },
+      {
+        "id": "s3",
+        "heading": "主要发现",
+        "text": "补充材料表 11 显示，在自然语言查询测试集上，若要求预测时间段与标注的交并比达到 0.5，VSLNet 首选片段的命中率为 2.80%，看前五个候选时为 6.57%。"
+      },
+      {
+        "id": "s4",
+        "heading": "证据边界",
+        "text": "这两个数字只衡量时间段定位，不能解释成问答正确率。音频、视线和三维环境等附加信息也只随部分视频提供，使用前要核对具体子集。"
+      }
+    ]
+  },
+  {
+    "id": "freitag",
+    "title": "Experts, Errors, and Context: A Large-Scale Study of Human Evaluation for Machine Translation",
+    "authors": "Freitag et al.",
+    "year": 2021,
+    "venue": "TACL",
+    "source": "https://aclanthology.org/2021.tacl-1.87/",
+    "scope": "notes",
+    "topics": [
+      "evaluation",
+      "language"
+    ],
+    "summary": "同一份中译英新闻译文，在两套评测里分别排第九和第二。",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "研究问题",
+        "text": "当机器译文读起来已经很流畅时，评审还能发现跨句误译吗？如果让专业译者通读全文并标出错误，机器和人工翻译的排名会怎样变化？"
+      },
+      {
+        "id": "s2",
+        "heading": "方法",
+        "text": "作者选取 WMT 2020 英译德和中译英新闻译文。专业译者结合全文，按多维质量指标（MQM）标记错误类别及严重度，再把加权结果与整体打分进行比较。"
+      },
+      {
+        "id": "s3",
+        "heading": "主要发现",
+        "text": "表 6 中，中译英人工译文 Human-B 在 WMT 原评测中排第九，在专业译者的 MQM 评测中排第二。两个翻译方向上，专业译者都把人工译文排在机器译文之前。"
+      },
+      {
+        "id": "s4",
+        "heading": "证据边界",
+        "text": "比较原排名与 MQM 排名时，评审人员、上下文和打分规则都有变化。仅凭这个名次差，无法单独算出让评审看到全文带来了多大影响。"
+      }
+    ]
+  },
+  {
+    "id": "visualwebarena",
+    "title": "VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks",
+    "authors": "Koh et al.",
+    "year": 2024,
+    "venue": "ACL",
+    "source": "https://aclanthology.org/2024.acl-long.50/",
+    "scope": "notes",
+    "topics": [
+      "agents",
+      "vision",
+      "evaluation"
+    ],
+    "summary": "网页任务需要识图时，论文中表现最好的多模态智能体成功率为 16.4%。",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "研究问题",
+        "text": "用户给出一幅商品图，要求在网站上找到同款并完成操作。网页文字可能没有描述商品外观，智能体能把视觉线索和具体的点击目标对应起来吗？"
+      },
+      {
+        "id": "s2",
+        "heading": "方法",
+        "text": "作者在分类信息、购物和论坛三个独立部署的网站环境中设置了 910 项依赖视觉信息的任务。其中 25.2% 的任务还在指令里附图，评测程序根据执行结果判分。"
+      },
+      {
+        "id": "s3",
+        "heading": "主要发现",
+        "text": "论文中最好的多模态智能体完成了 16.4% 的任务。研究人员还按每种模板抽一道题的方式选出 230 项任务，7 名学生在这组任务上的总体成功率为 88.7%。"
+      },
+      {
+        "id": "s4",
+        "heading": "证据边界",
+        "text": "人工成绩来自按模板抽样的子集，智能体成绩来自整套任务。比较时要留意两组任务的权重不同，不能把差值解读成逐题配对后的结果。"
+      }
+    ]
+  },
+  {
+    "id": "data-statements",
+    "title": "Data Statements for Natural Language Processing: Toward Mitigating System Bias and Enabling Better Science",
+    "authors": "Bender & Friedman",
+    "year": 2018,
+    "venue": "TACL",
+    "source": "https://aclanthology.org/Q18-1041/",
+    "scope": "notes",
+    "topics": [
+      "datasets",
+      "language"
+    ],
+    "summary": "一份语料的适用范围，取决于谁在什么场合说话，以及谁给这些话打标签。",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "研究问题",
+        "text": "一份标为「英语」的语料可能集中在特定地区、话题或社群。研究者需要知道哪些采样和标注信息，才能判断模型结论能否推广到新的使用人群？"
+      },
+      {
+        "id": "s2",
+        "heading": "方法",
+        "text": "作者提出随语料发布数据声明，分别说明选材理由、语言变体、发言者和标注者背景、交流情境及体裁，并用实际语料演示如何记录已知信息和缺失项。"
+      },
+      {
+        "id": "s3",
+        "heading": "主要发现",
+        "text": "论文的仇恨言论语料示例中，约 23% 的推文都在回应同一档澳大利亚电视节目。把这项采样特征写进声明，读者就能看出话题和交流场景有多集中。"
+      },
+      {
+        "id": "s4",
+        "heading": "证据边界",
+        "text": "这是数据记录规范的提案。示例说明了声明可以揭示哪些信息，文中没有用对照实验量化采用声明后不同人群的模型错误率能降低多少。"
+      }
+    ]
+  },
+  {
+    "id": "clip",
+    "title": "Learning Transferable Visual Models From Natural Language Supervision",
+    "authors": "Radford et al.",
+    "year": 2021,
+    "venue": "ICML",
+    "source": "https://proceedings.mlr.press/v139/radford21a.html",
+    "scope": "notes",
+    "topics": [
+      "vision",
+      "language"
+    ],
+    "summary": "CLIP 用文字描述指定候选类别，在 ImageNet 上取得 76.2% 的零样本准确率。",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "研究问题",
+        "text": "如果每增加一种商品都要收集标注图片并重新训练分类器，更新成本就会很高。能否先从网络图文中学会配对，再用文字描述指定新一组类别？"
+      },
+      {
+        "id": "s2",
+        "heading": "方法",
+        "text": "CLIP 用 4 亿对网络图片和文本进行对比学习，让匹配的图文在向量空间中更接近。分类时把每个类别写进提示语，选择与输入图片最匹配的一项。"
+      },
+      {
+        "id": "s3",
+        "heading": "主要发现",
+        "text": "表 1 中，表现最好的 CLIP 在 ImageNet 上的零样本分类准确率为 76.2%，与最初的监督训练版 ResNet-50 相当。这里的候选类别仍由评测者给定。"
+      },
+      {
+        "id": "s4",
+        "heading": "证据边界",
+        "text": "零样本指没有用目标数据集的标注样本专门训练分类器。论文还报告了合成场景物体计数、卫星图像分类等弱项，识别物体的成绩不能代表这些能力。"
+      }
+    ]
+  },
+  {
+    "id": "whisper",
+    "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+    "authors": "Radford et al.",
+    "year": 2023,
+    "venue": "ICML",
+    "source": "https://proceedings.mlr.press/v202/radford23a.html",
+    "scope": "notes",
+    "topics": [
+      "audio",
+      "language",
+      "evaluation"
+    ],
+    "summary": "两种模型在朗读语料上的词错误率均为 2.7%，换一组语料后差距超过 20 个百分点。",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "研究问题",
+        "text": "有声书朗读和多人会议在口音、背景噪声和录音条件上差异很大。用大量质量参差的网络音频和字幕训练，能否让语音识别模型更适应新场景？"
+      },
+      {
+        "id": "s2",
+        "heading": "方法",
+        "text": "Whisper 使用约 68 万小时多语言音频和对应文本训练。模型以 30 秒音频片段为输入，用特殊标记区分语种、转写和翻译等任务，再直接在多个语料库上测试。"
+      },
+      {
+        "id": "s3",
+        "heading": "主要发现",
+        "text": "表 1 中，Whisper Large V2 与 wav2vec 2.0 Large（无语言模型）在 LibriSpeech Clean 的词错误率同为 2.7%，在 Common Voice 上分别为 9.0% 和 29.9%。"
+      },
+      {
+        "id": "s4",
+        "heading": "证据边界",
+        "text": "这组数据比较的是英语转写，评分前还对文本做了统一处理。标点格式、其他语言的识别质量和整段长会议的转写效果，需要用对应的评测单独判断。"
+      }
+    ]
+  },
+  {
+    "id": "rag",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "authors": "Lewis et al.",
+    "year": 2020,
+    "venue": "NeurIPS",
+    "source": "https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html",
+    "scope": "notes",
+    "topics": [
+      "language",
+      "evaluation"
+    ],
+    "summary": "检索后再生成答案，在 Natural Questions 上比检索后抽取原文答对了更多题。",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "研究问题",
+        "text": "回答事实问题时，模型可能想不起某个名字，检索到的段落也未必直接包含完整答案。能否让模型在生成答案时综合利用参数中学到的知识和外部文档？"
+      },
+      {
+        "id": "s2",
+        "heading": "方法",
+        "text": "RAG 先用向量检索器从维基百科取回候选段落，再用生成模型计算答案概率。两个版本分别按整段答案和按每个生成位置汇总各候选段落提供的证据。"
+      },
+      {
+        "id": "s3",
+        "heading": "主要发现",
+        "text": "表 1 中，RAG-Sequence 在 Natural Questions 上的答案完全匹配率为 44.5%，抽取式基线 DPR 为 41.5%。换到标准版 TriviaQA，两者分别为 56.8% 和 57.9%。"
+      },
+      {
+        "id": "s4",
+        "heading": "证据边界",
+        "text": "完全匹配率只检查答案与参考答案是否一致。论文观察到，即使取回的段落都不含正确答案，模型有时仍能答对，因此还要另行核实引文能否支持结论。"
+      }
+    ]
+  },
+  {
+    "id": "react",
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "authors": "Yao et al.",
+    "year": 2023,
+    "venue": "ICLR",
+    "source": "https://arxiv.org/abs/2210.03629",
+    "scope": "notes",
+    "topics": [
+      "agents",
+      "language"
+    ],
+    "summary": "在模拟购物任务里，交替规划和执行比只生成动作更容易完成购买要求。",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "研究问题",
+        "text": "要买到符合尺寸、价格和颜色要求的商品，智能体往往要先查询，再根据结果修改计划。语言模型能否一边操作，一边记住还有哪些条件没满足？"
+      },
+      {
+        "id": "s2",
+        "heading": "方法",
+        "text": "ReAct 用少量示范展示如何交替写出计划、发出动作和读取环境反馈。模型可以用搜索结果修正问答思路，也可以根据购物页面显示的选项决定下一步。"
+      },
+      {
+        "id": "s3",
+        "heading": "主要发现",
+        "text": "表 4 中，ReAct 在模拟购物环境 WebShop 的任务成功率为 40.0%，只生成动作的 Act 为 30.1%。表 3 中，ReAct 在家务模拟环境 ALFWorld 的平均成功率为 57%。"
+      },
+      {
+        "id": "s4",
+        "heading": "证据边界",
+        "text": "ALFWorld 的 71% 是六次试验中的最佳成绩，不能当作平均值。两套交互任务都通过文字提供环境信息，成绩也不能直接代表操作真实图形界面的表现。"
+      }
+    ]
+  },
+  {
+    "id": "rt2",
+    "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+    "authors": "Zitkovich et al.",
+    "year": 2023,
+    "venue": "CoRL",
+    "source": "https://proceedings.mlr.press/v229/zitkovich23a.html",
+    "scope": "notes",
+    "topics": [
+      "robotics",
+      "vision",
+      "language"
+    ],
+    "summary": "面对新的物体、背景和环境，两种 RT-2 模型的平均成功率均为 62%。",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "研究问题",
+        "text": "机器人在训练时学过抓取动作，却未必见过指令提到的图标或物品。网络图文中学到的概念，能否帮助它在陌生场景里选对目标并完成动作？"
+      },
+      {
+        "id": "s2",
+        "heading": "方法",
+        "text": "RT-2 把机械臂移动、旋转和夹爪控制等动作离散化，写成模型可以输出的符号序列。研究者将机器人操作轨迹和图文问答等任务混合，对视觉语言模型进行微调。"
+      },
+      {
+        "id": "s3",
+        "heading": "主要发现",
+        "text": "附录表 5 将新物体、新背景和新环境分开测试。两种 RT-2 模型在这些未见条件下平均成功率均为 62%，RT-1 为 32%。在训练中见过的任务上，三者都超过 90%。"
+      },
+      {
+        "id": "s4",
+        "heading": "证据边界",
+        "text": "认出目标和掌握新动作是两项能力。附录记录了按指定部位抓取、折叠毛巾等失败案例，评测结果不足以证明仅靠网络图文就能学会新的精细操作。"
+      }
+    ]
+  },
+  {
+    "id": "osworld",
+    "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+    "authors": "Xie et al.",
+    "year": 2024,
+    "venue": "NeurIPS",
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/5d413e48f84dc61244b6be550f1cd8f5-Abstract-Datasets_and_Benchmarks_Track.html",
+    "scope": "notes",
+    "topics": [
+      "agents",
+      "evaluation",
+      "datasets"
+    ],
+    "summary": "OSWorld 用程序检查任务执行后的电脑状态，允许智能体走不同的操作路径。",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "研究问题",
+        "text": "同一份文件既可以通过菜单另存，也可以用快捷键保存。评测电脑操作智能体时，怎样验证它真的完成了用户目标，同时允许它选择不同的操作路径？"
+      },
+      {
+        "id": "s2",
+        "heading": "方法",
+        "text": "OSWorld 收集了 369 项涉及网页、桌面软件、文件读写和跨应用协作的任务。每项任务都指定起始状态，并配有专用脚本检查操作完成后的结果。"
+      },
+      {
+        "id": "s3",
+        "heading": "主要发现",
+        "text": "在论文当时测试的系统中，最高任务成功率为 12.24%，人工成功率超过 72%。作者发现，智能体常常找不准界面控件，也不熟悉软件的操作步骤。"
+      },
+      {
+        "id": "s4",
+        "heading": "证据边界",
+        "text": "这些成绩对应论文发表时的模型和运行配置。比较新结果前，需要核对任务版本、智能体可见的界面信息和允许的操作步数，否则很难判断提升来自哪里。"
+      }
+    ]
+  }
+]

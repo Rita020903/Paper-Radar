@@ -1,0 +1,277 @@
+{
+  "checklist": {
+    "summary": "Tests for negation and name changes reveal errors hidden by overall accuracy.",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "Research question",
+        "text": "Changing “I like this film” to “I don’t like this film” should change the predicted sentiment. How reliably do models with high test scores handle edits like this?"
+      },
+      {
+        "id": "s2",
+        "heading": "Method",
+        "text": "CheckList pairs language skills with three types of tests. Minimum functionality tests check simple examples. Invariance tests check irrelevant edits. Directional tests check whether prediction scores move as expected."
+      },
+      {
+        "id": "s3",
+        "heading": "Main findings",
+        "text": "18 participants tested a duplicate-question detection model. In Table 4, the group with a checklist and templates designed 13.5 tests and reported 6.2 bugs of severity 3 or higher on average. The unaided group averaged 5.8 tests and 2.2 bugs."
+      },
+      {
+        "id": "s4",
+        "heading": "Limitations",
+        "text": "The two-hour experiment covered only minimum functionality tests. Test counts measure how many tests people designed. They cannot tell us how often real users encounter errors."
+      }
+    ]
+  },
+  "ego4d": {
+    "summary": "When searching first-person video with text, VSLNet’s top clip was correct 2.80% of the time at an overlap threshold of 0.5.",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "Research question",
+        "text": "To answer “Where did I put my keys?”, a model must locate a moment in footage from a moving camera. How can we evaluate memory, understanding of current actions and anticipation of the next action together?"
+      },
+      {
+        "id": "s2",
+        "heading": "Method",
+        "text": "931 camera wearers in 9 countries recorded 3,670 hours of daily activity. The five tasks covered episodic memory, hand–object interaction, audiovisual conversation, social interaction and forecasting."
+      },
+      {
+        "id": "s3",
+        "heading": "Main findings",
+        "text": "Supplementary Table 11 reports that VSLNet’s top prediction matched the annotated interval for 2.80% of natural language queries in the test set at an intersection-over-union threshold of 0.5. The rate rose to 6.57% for the top five predictions."
+      },
+      {
+        "id": "s4",
+        "heading": "Limitations",
+        "text": "These numbers measure temporal localization. They cannot tell us how often the model answers questions correctly. Only some videos include audio, gaze or 3D environment data, so check the subset before use."
+      }
+    ]
+  },
+  "freitag": {
+    "summary": "The same Chinese-to-English news translation ranked ninth in one evaluation and second in another.",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "Research question",
+        "text": "Can reviewers spot errors across sentences when machine translations already read fluently? How do rankings change when professional translators read the full document and mark individual errors?"
+      },
+      {
+        "id": "s2",
+        "heading": "Method",
+        "text": "Professional translators reviewed English-to-German and Chinese-to-English news translations from WMT 2020 in context. They labeled error type and severity using Multidimensional Quality Metrics (MQM). The researchers compared weighted scores with holistic ratings."
+      },
+      {
+        "id": "s3",
+        "heading": "Main findings",
+        "text": "In Table 6, the Chinese-to-English human translation Human-B ranked ninth in WMT’s original evaluation and second under professional MQM review. In both directions, professional translators ranked human translations above machine outputs."
+      },
+      {
+        "id": "s4",
+        "heading": "Limitations",
+        "text": "The reviewers, available context and scoring rules all changed. The ranking shift alone cannot isolate the effect of showing reviewers the full text."
+      }
+    ]
+  },
+  "visualwebarena": {
+    "summary": "The best multimodal agent in the study completed 16.4% of web tasks that required visual reasoning.",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "Research question",
+        "text": "A user shows an agent a product photo and asks it to find the same item on a website. If the page text omits visual details, can the agent connect the photo to the right control?"
+      },
+      {
+        "id": "s2",
+        "heading": "Method",
+        "text": "The authors built 910 visually grounded tasks across three self-hosted sites for classifieds, shopping and forums. 25.2% of the instructions included images. Automated evaluators scored task outcomes."
+      },
+      {
+        "id": "s3",
+        "heading": "Main findings",
+        "text": "The best multimodal agent completed 16.4% of all tasks. Researchers also selected 230 tasks, one per template. Seven students achieved an overall success rate of 88.7% on that subset."
+      },
+      {
+        "id": "s4",
+        "heading": "Limitations",
+        "text": "The students worked on a subset sampled by template. Agents worked on the entire suite. The two scores weight tasks differently, so the gap cannot be read as a paired comparison."
+      }
+    ]
+  },
+  "data-statements": {
+    "summary": "Who spoke, in what setting and who labeled the speech all affect where a corpus is useful.",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "Research question",
+        "text": "A corpus labeled “English” might reflect one region, topic or community. What sampling and annotation details help researchers judge whether a result will generalize to other users?"
+      },
+      {
+        "id": "s2",
+        "heading": "Method",
+        "text": "The authors propose publishing a data statement with each corpus. It documents selection criteria, language varieties, speaker and annotator backgrounds, context and genre. Examples show how to record known details and gaps."
+      },
+      {
+        "id": "s3",
+        "heading": "Main findings",
+        "text": "In the hate speech corpus example, about 23% of tweets responded to the same Australian TV show. Reporting this sampling detail makes the concentration of topics and settings visible to readers."
+      },
+      {
+        "id": "s4",
+        "heading": "Limitations",
+        "text": "The paper proposes a documentation standard. Its examples show what data statements can reveal. It offers no controlled estimate of how much the practice might reduce model errors across populations."
+      }
+    ]
+  },
+  "clip": {
+    "summary": "CLIP classified ImageNet images with 76.2% zero-shot accuracy using text descriptions of candidate classes.",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "Research question",
+        "text": "Retraining a classifier on labeled images for every new product is expensive. Can a model learn from image–text pairs on the web and then recognize new classes from written descriptions?"
+      },
+      {
+        "id": "s2",
+        "heading": "Method",
+        "text": "CLIP used contrastive learning on 400 million web image–text pairs to bring matching images and texts closer in embedding space. At classification time it chose the class prompt that best matched each image."
+      },
+      {
+        "id": "s3",
+        "heading": "Main findings",
+        "text": "In Table 1, the strongest CLIP model reached 76.2% zero-shot accuracy on ImageNet, comparable to the original supervised ResNet-50. Evaluators still specified the candidate classes."
+      },
+      {
+        "id": "s4",
+        "heading": "Limitations",
+        "text": "Zero-shot means the classifier received no task-specific training on labeled examples from the target dataset. The paper also reports weaknesses in counting objects in synthetic scenes and classifying satellite images. Object recognition scores alone cannot measure those skills."
+      }
+    ]
+  },
+  "whisper": {
+    "summary": "Two models tied at a 2.7% word error rate on read speech, then differed by over 20 percentage points on another corpus.",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "Research question",
+        "text": "Audiobooks and meetings differ in accents, background noise and recording conditions. Can training on large amounts of web audio with variable-quality captions improve speech recognition in new settings?"
+      },
+      {
+        "id": "s2",
+        "heading": "Method",
+        "text": "Whisper trained on about 680,000 hours of multilingual audio paired with text. It processes 30-second clips and uses special tokens to indicate language and tasks such as transcription and translation. Researchers tested it directly across multiple corpora."
+      },
+      {
+        "id": "s3",
+        "heading": "Main findings",
+        "text": "In Table 1, Whisper Large V2 and wav2vec 2.0 Large without a language model both had a 2.7% word error rate on LibriSpeech Clean. On Common Voice their rates were 9.0% and 29.9%, respectively."
+      },
+      {
+        "id": "s4",
+        "heading": "Limitations",
+        "text": "The comparison covers English transcription with normalized text. Punctuation, other languages and full-length meetings each need their own evaluation."
+      }
+    ]
+  },
+  "rag": {
+    "summary": "On Natural Questions, generating answers after retrieval beat extracting answers from retrieved passages.",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "Research question",
+        "text": "A model may forget a name, and retrieved passages may omit the full answer. Can generation combine knowledge in the model’s parameters with evidence from external documents?"
+      },
+      {
+        "id": "s2",
+        "heading": "Method",
+        "text": "RAG uses a dense retriever to find Wikipedia passages, then a generator to estimate answer probabilities. The two variants combine passage evidence either once per sequence or at each generated token."
+      },
+      {
+        "id": "s3",
+        "heading": "Main findings",
+        "text": "In Table 1, RAG-Sequence reached 44.5% exact match on Natural Questions against 41.5% for the extractive DPR baseline. On standard TriviaQA the scores were 56.8% and 57.9%, respectively."
+      },
+      {
+        "id": "s4",
+        "heading": "Limitations",
+        "text": "Exact match checks agreement with a reference answer. The model sometimes answered correctly even when no retrieved passage contained the answer. Whether a citation supports a claim still needs separate verification."
+      }
+    ]
+  },
+  "react": {
+    "summary": "Alternating plans and actions helped agents satisfy purchase requirements in a shopping simulation.",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "Research question",
+        "text": "An agent looking for the right size, price and color needs to revise its plan after searching. Can a language model act while keeping track of unmet requirements?"
+      },
+      {
+        "id": "s2",
+        "heading": "Method",
+        "text": "ReAct uses a few examples to demonstrate planning, acting and reading feedback in turn. A model can revise its reasoning after a search or choose its next move from the options on a shopping page."
+      },
+      {
+        "id": "s3",
+        "heading": "Main findings",
+        "text": "In Table 4, ReAct completed 40.0% of WebShop tasks, compared with 30.1% for the action-only Act baseline. In Table 3, ReAct averaged 57% success in the ALFWorld household simulator."
+      },
+      {
+        "id": "s4",
+        "heading": "Limitations",
+        "text": "The 71% ALFWorld score was the best of six runs. Both interactive tasks provided text observations, so these scores cannot establish how well agents operate real graphical interfaces."
+      }
+    ]
+  },
+  "rt2": {
+    "summary": "Both RT-2 models averaged 62% success with new objects, backgrounds and environments.",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "Research question",
+        "text": "A robot may know how to grasp an object without recognizing a particular icon or item. Can concepts learned from web images and text help it choose the right target and act in unfamiliar settings?"
+      },
+      {
+        "id": "s2",
+        "heading": "Method",
+        "text": "RT-2 represents arm movement, rotation and gripper control as sequences of discrete tokens. Researchers fine-tuned vision-language models on a mix of robot trajectories and tasks such as visual question answering."
+      },
+      {
+        "id": "s3",
+        "heading": "Main findings",
+        "text": "Appendix Table 5 tests new objects, backgrounds and environments separately. Both RT-2 models averaged 62% success across unseen conditions, compared with 32% for RT-1. All three exceeded 90% on familiar tasks."
+      },
+      {
+        "id": "s4",
+        "heading": "Limitations",
+        "text": "Recognizing a target and learning a new motion are different skills. The appendix documents failures such as grasping a specified part or folding a towel. The evaluation cannot show that web data alone teaches new fine motor skills."
+      }
+    ]
+  },
+  "osworld": {
+    "summary": "OSWorld checks the final state of a computer so agents can take different paths to the same goal.",
+    "sections": [
+      {
+        "id": "s1",
+        "heading": "Research question",
+        "text": "A file can be saved through a menu or a keyboard shortcut. How can an evaluation verify that an agent achieved a user’s goal while allowing different sequences of actions?"
+      },
+      {
+        "id": "s2",
+        "heading": "Method",
+        "text": "OSWorld contains 369 tasks involving websites, desktop software, file operations and work across applications. Each task defines a starting state and includes a script to check the result."
+      },
+      {
+        "id": "s3",
+        "heading": "Main findings",
+        "text": "The best system tested in the paper achieved a 12.24% success rate. Humans exceeded 72%. The authors found that agents often struggled to locate controls and follow application workflows."
+      },
+      {
+        "id": "s4",
+        "heading": "Limitations",
+        "text": "These results reflect the models and settings at publication. Compare task versions, visible interface information and step limits before attributing gains to a newer model."
+      }
+    ]
+  }
+}

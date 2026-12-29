@@ -1,0 +1,26 @@
+# Reader data, local exports and credentials
+.radar/
+*.sqlite*
+*.db
+*.db-*
+paper-radar-*.md
+.env
+.env.*
+*.pem
+*.key
+*.log
+
+# Tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+/dist/

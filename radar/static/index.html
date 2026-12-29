@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Radar · 论文阅读与追问</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/language.css">
+    <script defer src="/en.js"></script>
+    <script defer src="/language.js"></script>
+    <script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+ <div class="brand"><img src="/logo.svg" alt="" width="30" height="30">Paper Radar</div>
+ <div class="group">
+        <div class="language-switch"></div>
+  <button id="mode" class="plain mode" title="查看阅读模式与隐私说明">本机检索</button>
+  <button id="preferences" class="soft"><i data-icon="sliders"></i>兴趣设置</button>
+  <button id="add" class="primary"><i data-icon="plus"></i>添加论文</button>
+ </div>
+</header>
+<main>
+ <aside id="sidebar" aria-label="个人论文库">
+  <div class="side-head">
+   <div class="flex"><h2>我的论文库 <span id="total"></span></h2><button id="sync" class="link"><i data-icon="refresh"></i>更新订阅</button></div>
+   <label class="search"><i data-icon="search"></i><input type="search" id="query" aria-label="搜索本机论文" placeholder="搜索标题、作者或主题"></label>
+   <nav id="tabs" aria-label="论文列表">
+    <button data-tab="all">全部</button><button data-tab="forYou">为我推荐</button><button data-tab="saved">收藏</button><button data-tab="recent">已讨论</button>
+   </nav>
+  </div>
+  <div id="tip" hidden></div>
+  <div id="list"></div>
+ </aside>
+ <section id="reader" aria-label="论文与对话">
+  <button class="link back" id="back">← 返回论文库</button>
+  <div class="empty" id="empty">正在加载阅读材料…</div>
+  <div id="article" hidden>
+   <div id="scroll">
+    <div class="page">
+     <div class="flex heading"><div class="group"><span id="venue"></span><span id="scope"></span></div><div class="group">
+      <a target="_blank" rel="noopener noreferrer" id="source">论文原文 <i data-icon="arrow"></i></a>
+      <button class="icon-btn" id="save" aria-label="收藏论文" title="收藏论文"><i data-icon="bookmark"></i></button>
+      <button class="icon-btn" id="actions" aria-label="管理本篇论文" title="管理本篇论文"><i data-icon="more"></i></button>
+     </div></div>
+     <h1 id="title"></h1>
+     <details id="authorsMore"><summary id="authors"></summary><p id="authorList"></p></details>
+     <div class="flex topics-line"><div id="tags" class="group"></div><div class="group votes">
+      <button id="like" class="plain"><i data-icon="up"></i>感兴趣</button>
+      <button id="less" class="plain"><i data-icon="down"></i>少看这类</button>
+     </div></div>
+     <p id="why" class="muted" hidden></p>
+     <div id="intro">
+       <div class="flex"><h3 id="introTitle">一句话读懂</h3><button class="link" id="full" hidden>获取 HTML 正文</button></div>
+       <p id="takeaway"></p>
+       <button class="link" id="material">阅读材料 →</button>
+     </div>
+     <div class="flex chat-title"><h2><i data-icon="chat"></i>论文追问</h2><span class="muted" id="count"></span></div>
+     <div id="thread" aria-live="polite"></div>
+     <div id="pending" role="status" hidden><p></p><span>正在核对当前材料…</span></div>
+    </div>
+   </div>
+   <div class="composer">
+    <div id="prompts" class="group"></div>
+    <form id="ask">
+     <textarea id="question" aria-label="向当前论文提问" maxlength="800" rows="2" placeholder="问这篇论文，或接着上一个回答追问…"></textarea>
+     <button class="primary" id="send" aria-label="发送问题" title="发送问题"><i data-icon="send"></i></button>
+    </form>
+    <div class="flex hint"><span id="scopeHint"></span><span class="key">Enter 发送 · Shift + Enter 换行</span></div>
+   </div>
+  </div>
+ </section>
+</main>
+<dialog id="settingsModal">
+ <div class="flex"><h2>个人订阅</h2><button class="icon-btn close" aria-label="关闭"><i data-icon="close"></i></button></div>
+ <p>先选关注的主题，再用“感兴趣”或“少看这类”调整推荐。点击已选反馈即可撤销。</p>
+ <div id="topicChoices" class="group choices"></div>
+ <label>自定义英文短语（选填，逗号分隔，最多 3 个）
+  <input id="terms" placeholder="例如 agent evaluation, data quality" maxlength="184">
+ </label>
+ <label class="pause"><input type="checkbox" id="daily"> 每天打开页面时，自动从 arXiv 更新所有订阅</label>
+ <label class="pause"><input type="checkbox" id="pause"> 暂停推荐与订阅更新，保留已选主题</label>
+ <p class="muted">手动更新每次检索一个方向。自动更新会在开启后和每天首次浏览时运行。更新时会把主题检索词和自定义短语发给 arXiv，请勿填写敏感信息。</p>
+ <p class="error" id="settingsError" role="alert"></p>
+ <div class="foot"><button id="clearTopics" class="link">清空选择</button><button id="apply" class="primary">保存设置</button></div>
+</dialog>
+<dialog id="importModal">
+ <div class="flex"><h2>添加论文</h2><button class="icon-btn close" aria-label="关闭"><i data-icon="close"></i></button></div>
+ <nav><button id="onlineTab">检索 arXiv</button><button id="pasteTab">本地文本</button></nav>
+ <form id="online">
+  <label>英文关键词、论文编号或链接<input id="keywords" required maxlength="300" placeholder="例如 2005.11401 或 vision language"></label>
+  <p class="muted">按编号获取指定论文，或按短语检索最近提交的最多 8 篇。标题和摘要会直接加入本机论文库，重复条目自动跳过。可另行获取可用的 HTML 正文。</p>
+  <div class="foot"><button class="link" type="button" id="example">试用示例编号</button><button class="primary">检索并加入</button></div>
+ </form>
+ <form id="paste" hidden>
+  <label>论文标题<input id="localTitle" maxlength="300" required></label>
+  <label>来源链接（选填，arXiv 或 DOI）<input id="localSource" maxlength="500" type="url"></label>
+  <label>正文或节选<textarea id="localText" maxlength="200000" required rows="6" placeholder="段落间留一行空行，引用将定位到相应段落。最多 20 万字符。"></textarea></label>
+  <div class="group"><input type="file" id="file" accept=".txt,.md,text/plain,text/markdown" aria-label="选择本地纯文本文件"></div>
+  <div class="group choices" id="importTopics"></div>
+  <p class="muted">请仅导入有权处理的材料。只接收文本，不解析 PDF。<span id="modelWarn"></span></p>
+  <div class="foot"><span>至少选择一个主题</span><button class="primary">保存到本机</button></div>
+ </form>
+ <p class="error" id="importError" role="alert"></p>
+</dialog>
+<dialog id="textModal" class="wide">
+ <div class="flex"><h2 id="materialName">阅读材料</h2><button class="icon-btn close" aria-label="关闭"><i data-icon="close"></i></button></div>
+ <p id="materialNote"></p>
+ <div id="sections"></div>
+</dialog>
+<dialog id="info">
+ <div class="flex"><h2>阅读模式与本地数据</h2><button class="icon-btn close" aria-label="关闭"><i data-icon="close"></i></button></div>
+ <p id="modeInfo"></p>
+ <p>内置论文使用中文导读，导读里的摘句只代表笔记。arXiv 默认仅导入摘要，正文另存为独立材料。点击回答下方的段落可以核对来源。</p>
+ <p>兴趣、收藏、材料和对话由本机 SQLite 保存，通过浏览器 Cookie 区分读者。请在固定地址和浏览器使用，清除 Cookie 后无法从此浏览器找回原记录。</p>
+ <p>这是个人本地工具，请勿作为公开网站或多人登录服务运行。模型配置与数据目录见 README。</p>
+</dialog>
+<dialog id="manage">
+ <div class="flex"><h2>管理本篇论文</h2><button class="icon-btn close" aria-label="关闭"><i data-icon="close"></i></button></div>
+ <p id="manageTitle"></p>
+ <div class="group"><button id="export" class="soft">导出 Markdown 对话</button><button id="clear" class="soft">清空对话</button><button id="remove" class="danger">删除材料</button></div>
+ <p id="manageHint" class="muted"></p>
+</dialog>
+<div id="toast" hidden role="status"></div>
+</body>
+</html>
