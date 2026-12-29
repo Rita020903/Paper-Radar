@@ -2,7 +2,11 @@
 
 **[在线体验](https://rita020903.github.io/Paper-Radar/?lang=zh)** · [一分钟导览](https://rita020903.github.io/Paper-Radar/?lang=zh&tour=1) · [English](README.md) · [个人作品集](https://rita020903.github.io/Rita020903/?lang=zh) · [下载源码](https://github.com/Rita020903/Paper-Radar/archive/refs/heads/main.zip)
 
-**今天该读哪篇论文？想把结论分享给同事时，哪句话能支持它？** 试着调整推荐顺序，再围绕 **CheckList** 追问，点开引文核对上下文。
+Paper Radar 根据你订阅的主题和阅读反馈推荐论文。选定一篇后，可以连续追问，点开回答中的摘句，回到导读核对上下文。
+
+[![Paper Radar 左侧是论文库，右侧展示 CheckList 导读、关于主要发现的提问，以及引用表 4 数据的可点击摘句。](docs/screenshots/demo-zh-CN.jpg)](https://rita020903.github.io/Paper-Radar/?lang=zh)
+
+**13.5 和 5.8 分别指什么？** 打开 *CheckList*，点「主要发现」，再点回答里的摘句。对照导读就能分清两组参与者平均设计了多少项测试、报告了多少个缺陷。
 
 > 在线版通过 Pyodide 在浏览器里运行 Python 和 SQLite。刷新页面会重置示例工作区。使用实时 arXiv 检索、订阅更新、可选模型或持续保存个人资料库时，请运行本机版。
 
@@ -17,8 +21,6 @@
 本机运行的双语论文阅读工具。默认英文，顶部 **EN / 中文** 可切换并记住语言偏好。需要 Python 3.10+ 和现代浏览器。内置 11 篇公开论文的中英文导读，无需安装依赖、注册账号或配置模型。
 
 [推荐与问答实现](docs/design.md) · [贡献指南](CONTRIBUTING.md)
-
-![阅读示意图，左边显示按兴趣排序的论文，右边展示围绕 CheckList 的追问和引用](docs/reading-example.svg)
 
 ## 本机启动
 

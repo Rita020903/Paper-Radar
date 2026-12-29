@@ -2,7 +2,11 @@
 
 **[Live demo](https://rita020903.github.io/Paper-Radar/?lang=en)** · [60-second tour](https://rita020903.github.io/Paper-Radar/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/Rita020903/) · [Download source](https://github.com/Rita020903/Paper-Radar/archive/refs/heads/main.zip)
 
-**What should I read today, and which sentence supports the claim I want to share?** Try a recommendation, then ask a follow-up about **CheckList** and open the cited passage.
+Build a personal reading list from your research interests and feedback. Ask follow-up questions about one paper at a time and open the passage behind each answer.
+
+[![Paper Radar shows the CheckList paper, a question about its main findings and a clickable passage summarizing Table 4.](docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Paper-Radar/?lang=en)
+
+**What do 13.5 and 5.8 measure?** Open *CheckList*, choose **Main findings** and click the quoted passage. The reading note separates the number of tests designed from the number of bugs reported.
 
 > The demo runs Python and SQLite in your browser using Pyodide. Reloading resets the sample workspace. Run locally for live arXiv search, subscription updates, optional model calls and a persistent library.
 
@@ -23,8 +27,6 @@
 The local version can check arXiv daily. The interface starts in English. Use **EN / 中文** to switch languages. The browser remembers your choice. All 11 starter notes support English and Chinese questions. Imported text and saved citations stay in their original language.
 
 [Implementation notes](docs/design.md) · [MIT license](LICENSE)
-
-![Illustration of a reading session with a personalized list and a follow-up about CheckList](docs/reading-example.svg)
 
 ## Run locally
 
