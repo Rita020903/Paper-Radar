@@ -4,7 +4,7 @@ import os
 import re
 from threading import Lock
 
-from radar import agent, sources
+from radar import agent, qa, sources
 from radar.constraints import eligible, split_years
 from radar.ranking import TOPICS, query_for
 from radar.store import Library
@@ -51,26 +51,49 @@ def accept(item):
                 topics=tags or ["other"], sections=[dict(id="s1", heading="Abstract", text=summary)])
 
 
-def ranked(feed, ids, phrase):
+def abstract_match(paper, phrase):
+    """Locate a topic in the body. Title hits, category searches and ID lookups
+    can still be useful reading suggestions without any matching sentence."""
+    if not phrase or phrase.lower().startswith("cat:") or re.fullmatch(sources._ID, phrase):
+        return None
+    sections = paper["sections"]
+    # Do not let a title match lower the required term coverage of the body.
+    match = qa.best_citation(dict(scope="abstract", sections=sections), phrase)
+    if match and any(s["id"] == match["id"] and s["heading"] == match["heading"]
+                     and match["quote"] and match["quote"] in s["text"] for s in sections):
+        return match
+    return None
+
+
+def ranked(feed, ids, phrase, read=None):
     """Stable, reversible personalization inside the actual arXiv result set."""
     lookup = {p["id"]:p for p in feed["papers"] if p["scope"] == "abstract"}
     batch = [lookup[i] for i in dict.fromkeys(ids) if i in lookup]
     interests = set() if feed["paused"] else set(feed["topics"])
     votes = [] if feed["paused"] else [p for p in feed["papers"] if p["vote"]]
 
+    # Fetch the saved source when running the public adapter. Tests and
+    # product replays can pass an in-memory batch of abstract records.
+    def snapshot(p):
+        return read(p["id"]) if read else {"sections": [dict(id="s1", heading="Abstract", text=p["summary"])]}
+    matches = {p["id"]: abstract_match(snapshot(p), phrase) for p in batch}
+
     def score(p):
         signals = [v["vote"] for v in votes if set(v["topics"]) & set(p["topics"])]
-        return (0 if feed["paused"] else 3*p["vote"]) + min(2,len(interests.intersection(p["topics"]))) + sum(signals)/(len(signals)+2)
+        preference = (0 if feed["paused"] else 3*p["vote"]) + min(2, len(interests.intersection(p["topics"])))
+        # Inside one result set, favor direct matches over weaker metadata
+        # matches, but respect deliberate ratings. Pausing restores source order.
+        return 0 if feed["paused"] else (int(bool(matches[p["id"]])) + preference + sum(signals)/(len(signals)+2))
 
     picks = []
     for p in sorted(batch,key=score,reverse=True)[:3]:
         picks.append(dict(id=p["id"],tags=p["topics"],keywords=[],
                           interests=[tag for tag in p["topics"] if tag in interests],
-                          citation=dict(id="s1",heading="Abstract",quote=p["summary"][:480])))
+                          citation=matches[p["id"]]))
     steps = [dict(tool="scope",lower=0,upper=9999,fact=False),
              dict(tool="arxiv",term=phrase,found=len(batch),added=0),
              dict(tool="personal",found=len(votes),topics=len(interests)),
-             dict(tool="verify",found=len(picks),total=len(picks))]
+             dict(tool="locate",found=sum(bool(p["citation"]) for p in picks),total=len(picks))]
     return dict(picks=picks,steps=steps,matched=len(batch),scanned=len(batch),excluded=[],
                 status="ready" if picks else "empty",added=0,day=0,fact=False)
 
@@ -100,7 +123,10 @@ def web_action(route, data):
     if route == "/api/web-rank":
         if not isinstance(data["ids"],list) or len(data["ids"])>8:
             raise ValueError()
-        return ranked(db.feed(reader),data["ids"],data["query"])
+        phrase = data["query"]
+        if not sources._valid_text(phrase, 300):
+            raise ValueError()
+        return ranked(db.feed(reader), data["ids"], phrase.strip(), lambda pid: db.detail(reader, pid))
     items = data["papers"]
     if not isinstance(items,list) or len(items)>8:
         raise ValueError()

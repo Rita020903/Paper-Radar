@@ -94,8 +94,8 @@
     bar.append(replay);
     if(discover){
       $('agentTitle').textContent=tr('Find new papers','发现新论文');
-      $('agentNote').textContent=tr('Search the arXiv DOI index via DataCite. New submissions can take time to appear. Follow-ups quote the abstract.',
-        '通过 DataCite 实时查找 arXiv 论文，最新投稿可能有索引延迟。连续追问直接引用摘要原句。');
+      $('agentNote').textContent=tr('Search the arXiv DOI index via DataCite. New submissions can take time to appear. Matches locate wording. Check the claim in the paper.',
+        '通过 DataCite 实时查找 arXiv 论文，最新投稿可能有索引延迟。匹配仅定位原句，结论需对照论文核实。');
       topic.placeholder=tr('English topic, category or arXiv ID','英文主题、分类或 arXiv 编号');
       topic.setAttribute('aria-label',topic.placeholder);
       topic.value=webDraft;
@@ -192,6 +192,7 @@
         arxiv:'arXiv · '+s.term+' · '+(s.outcome?tr('Unavailable, kept local results','访问失败，保留本地结果'):s.found+tr(' retrieved, ',' 篇命中，')+s.added+tr(' added',' 篇新增')),
         personal:tr('Personalize within this batch','本批次内排序')+' · '+s.topics+tr(' interests, ',' 个兴趣，')+s.found+tr(' ratings',' 条反馈'),
         planner:tr('Model planner','模型规划')+' · '+s.outcome,
+        locate:tr('Located a matching passage in the abstract','摘要内定位到匹配原句')+' · '+s.found+' / '+s.total,
         verify:tr('Check excerpts against their source','逐段核对引文')+' · '+s.found+' / '+s.total
       };
       rows.push(element('li',messages[s.tool]));
@@ -211,7 +212,12 @@
     if(discover && webBatch){
       const stamp=webBatch.asOf?new Date(webBatch.asOf).toLocaleString(language()==='en'?'en-GB':'zh-CN'):'';
       const info=['arXiv · '+webBatch.via,webBatch.query,stamp,webBatch.cached?tr('Cached','缓存'):''].filter(Boolean).join('  /  ');
-      host.firstChild.textContent=info+(bounded?'  /  '+range:'');
+      const located=result.steps.find(s=>s.tool==='locate');
+      const evidence=located?.total ? '  /  '+tr('Abstract matches','摘要原句命中')+' '+located.found+' / '+located.total : '';
+      host.firstChild.textContent=info+(bounded?'  /  '+range:'')+evidence;
+      const report=element('a',tr('How we tested this ↗','查看产品实测 ↗'),'link');
+      report.href='https://github.com/Rita020903/Paper-Radar/blob/main/docs/product-evaluation.md'+tr('','#中文');
+      report.target='_blank';report.rel='noopener noreferrer';details.append(report);
       if(webBatch.ids.length)ranks.append(button(tr('View all results','查看本次全部结果')+' ('+webBatch.ids.length+')',()=>{
         const ids=webBatch.ids.filter(id=>state.feed.papers.some(p=>p.id===id));
         if(!ids.length)return;
@@ -468,9 +474,9 @@
       content.append(element('div',[[p.venue,p.year].filter(Boolean).join('  '),reasons?reason+' · '+reasons:'',!state.feed.paused&&p.vote? (p.vote===1?tr('Upvoted','已喜欢'):tr('Lower priority','已降低优先级')):''].filter(Boolean).join('   /   '),'match'));
       const title=element('h3');
       title.append(button(p.title,()=>inspect(p.id)));
-      content.append(title,element('p',!item.citation?tr('No supporting excerpt in this source. Try a different question or add material.',
-        '这份材料未提供直接证据。请换个问题或补充原文。'):last.fact||item.tags.length===0?item.citation.quote:summary(p),'finding'));
-      if(discover && item.citation){
+      content.append(title);
+      if(discover){
+        content.append(element('small',tr('Abstract preview','摘要预览'),'match'),original(element('p',summary(p),'finding')));
         const paragraph=content.lastChild;
         const full=paragraph.textContent;
         if(full.length>340){
@@ -483,10 +489,16 @@
           },'link');
           content.append(expand);
         }
+        if(!item.citation)content.append(element('p',tr('Preview only. No matching sentence located for this search.',
+          '仅展示摘要。本次检索未定位到匹配原句。'),'finding'));
+      }else{
+        content.append(element('p',!item.citation?tr('No supporting excerpt in this source. Try a different question or add material.',
+          '这份材料未提供直接证据。请换个问题或补充原文。'):last.fact||item.tags.length===0?item.citation.quote:summary(p),'finding'));
       }
       const tools=element('div','','pick-tools');
       tools.append(button(tr('Ask this paper →','追问这篇 →'),()=>inspect(p.id),'discuss'));
-      if(item.citation)tools.append(button(tr('Check evidence','核对证据'),()=>inspect(p.id,item.citation),'check-source'));
+      if(item.citation)tools.append(button(discover?tr('Locate matching text','定位匹配原句'):tr('Check evidence','核对证据'),
+        ()=>inspect(p.id,item.citation),'check-source'));
       if(discover){
         const link=element('a',tr('Original paper ↗','论文原文 ↗'),'link');
         link.href=p.source;link.rel='noopener noreferrer';link.target='_blank';tools.append(link);
@@ -501,7 +513,7 @@
       }
       content.append(tools);
       const use=element('div','','perspective');
-      if(item.citation)use.append(element('strong',tr(...roles[lens.selectedIndex])),element('p',rolePrompt(p.id)));
+      if(discover || item.citation)use.append(element('strong',tr(...roles[lens.selectedIndex])),element('p',rolePrompt(p.id)));
       row.append(element('span','0'+(i+1),'ordinal'),content,use);list.append(row);
     });
   }
@@ -511,6 +523,13 @@
     const lines=['# Paper Radar','',clean(discover?webBatch.query:day?$('briefHeading').textContent:activeQuery||state.feed.topics.map(label).join(', ')),clean($('runLog').firstChild.textContent),''];
     for(const item of last.picks){
       const p=state.feed.papers.find(p=>p.id===item.id);
+      if(discover){
+        lines.push('## '+clean(p.title),'',tr('Abstract preview','摘要预览'),'',clean(summary(p)),'',
+          item.citation ? tr('Located text','匹配原句')+' · '+clean(item.citation.quote) :
+          tr('No matching sentence located.','未定位到匹配原句。'),'',
+          clean(tr(...roles[lens.selectedIndex]))+' — '+clean(rolePrompt(p.id)),'',clean(p.source),'');
+        continue;
+      }
       if(!item.citation){
         lines.push('## '+clean(p.title),'',tr('Related only. No direct evidence.','仅主题相关，未找到直接证据。'),'',clean(p.source),'');continue;
       }

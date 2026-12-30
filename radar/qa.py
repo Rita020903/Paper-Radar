@@ -281,6 +281,62 @@ def _rank(paper: dict, question: str, history: list[dict], *, require_all_topics
     return scored
 
 
+# The offline reader returns excerpts. A formatting instruction is not evidence
+# to match. Keep this preprocessing separate from the optional model payload.
+_FORMAT_SUFFIX = re.compile(
+    r"(?:[.!?。！？]|[,，])\s*(?:"
+    r"(?:please\s+)?(?:give|return|answer(?: with)?)\s+(?:only\s+)?"
+    r"(?:(?:the|that)\s+)?(?:count|number|answer|value)(?:\s+in digits)?(?:\s+only)?|"
+    r"(?:请)?只(?:回答|说|给出|返回)(?:该区的|该组的)?(?:人数|数量|数字|数值)(?:,?用阿拉伯数字)?"
+    r")[.。!！\s]*$"
+)
+_GROUP_REF = re.compile(r"(?:该|这|那个|这个|上述|前述)(?:区|组|队|团队)|"
+                        r"\b(?:that|this|the same) (?:team|region|group|district)\b")
+_GROUP = re.compile(r"[东南西北中][区组队]|(?:对照|实验|基线|处理)组|"
+                    r"\b(?:(?:north|south|east|west)(?:ern)?|control|treatment|baseline|experimental)"
+                    r" (?:team|region|group|district)\b")
+
+
+def _group_anchor(text, history):
+    """Resolve one named group from the most recent unambiguous reference."""
+    if not _GROUP_REF.search(text):
+        return None
+    for turn in reversed(history[-3:]):
+        for key in ("question", "answer"):
+            names = set(_GROUP.findall(_normalize(turn[key])))
+            if names:
+                return names.pop() if len(names) == 1 else ""
+    return ""
+
+
+def _reader_rank(paper, question, history, *, strict=False):
+    text = _FORMAT_SUFFIX.sub("", _normalize(question))
+    group = _group_anchor(text, history)
+    if group == "":
+        return []  # "that team" with two possible antecedents is not a scope.
+    if group:
+        text = _GROUP_REF.sub(group, text)
+        text = re.sub(r"\bcount in digits\b|只(?:说|回答|给出|返回)", " 数字 ", text)
+
+    ranked = _rank(paper, text, history, require_all_topics=strict)
+    # A passage on a different test population can contain an exact metric
+    # match. Keep explicit qualifiers when looking up a scoped measurement.
+    qualifiers = set()
+    if re.search(r"\b(?:success rate|accuracy|precision|recall|error rate)\b", text):
+        context = re.search(r"\b(?:in|on|among|for)\s+([^?.!,]+)", text)
+        if context:
+            qualifiers.update(_question(context[1])[1])
+        if re.search(r"\breal[- ]world\b", text):
+            qualifiers.update(("real", "world"))
+    if not (group or qualifiers):
+        return ranked
+
+    def in_scope(p):
+        value = _normalize(p.heading + " " + p.quote)
+        return (not group or group in value) and qualifiers <= _terms(value)
+    return [r for r in ranked if in_scope(r[2])]
+
+
 def _local(ranked: list[tuple[bool, int, _Passage]], chinese: bool) -> dict:
     citations = []
     for eligible, score, passage in ranked:
@@ -416,7 +472,7 @@ def _reading_copy(paper: dict, chinese: bool) -> dict:
 def best_citation(paper: dict, question: str) -> dict | None:
     """One standalone excerpt. Never call the chat model or consult prior turns."""
     paper = _reading_copy(paper, bool(re.search(_CJK, question)))
-    ranked = _rank(paper, question, [], require_all_topics=True)
+    ranked = _reader_rank(paper, question, [], strict=True)
     if not ranked:
         return None
     eligible, _, passage = ranked[0]
@@ -428,9 +484,12 @@ def answer(paper: dict, question: str, history: list[dict]) -> dict:
     question = question.strip()
     chinese = bool(re.search(_CJK, question))
     paper = _reading_copy(paper, chinese)
-    ranked = _rank(paper, question, history) if question else []
-    local = _local(ranked, chinese)
-    if not ranked or not os.environ.get("RADAR_MODEL", "").strip():
+    local = _local(_reader_rank(paper, question, history) if question else [], chinese)
+    if not question or not os.environ.get("RADAR_MODEL", "").strip():
+        return local
+    # Preserve the model study's original passage selection and prompts.
+    ranked = _rank(paper, question, history)
+    if not ranked:
         return local
     try:
         return _model(paper, question, history, ranked)

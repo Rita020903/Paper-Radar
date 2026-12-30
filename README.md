@@ -6,6 +6,8 @@
 
 [**Search live arXiv records**](https://rita020903.github.io/Paper-Radar/?lang=en&mission=live) · [Local model results](docs/model-evaluation.md)
 
+**Does the quote answer the question?** I asked about real-world performance and got a simulation result. I changed how the reader checks scope. On four fixed three-turn dialogues, all three answers cited the right group in 4/4 conversations, up from 0/4. In a separate ranking check, feedback improved the first pick without adding useful papers to the top three. These are synthetic development checks on the public reader. [Compare results](docs/product-evaluation.md) · [Replay offline](evaluate_product.py)
+
 **Try it without a key.** Search for `robotics` or `2005.11401`. You can compare up to eight public abstracts, rate the top three and undo your feedback. Choose **Ask this paper**, ask for findings and follow up with “What numbers support that?” Select a quote to locate it in the abstract. [DataCite](https://support.datacite.org/docs/rest-api) indexes arXiv records under DOI prefix `10.48550`. Recent submissions may take time to appear.
 
 **Why use excerpts in the public demo?** In a [one-off local test](docs/model-evaluation.md), Qwen2.5-1.5B-Instruct (4-bit) passed **5 of 8** fixed checks. It handled both controlled context changes but failed to abstain on two unsupported cost questions. The app blocked both responses. Online follow-ups retrieve source sentences, without a hosted LLM.

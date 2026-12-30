@@ -29,7 +29,7 @@ class WebTests(unittest.TestCase):
         self.assertEqual(len(result["added"]),4)
         self.assertEqual(adapter.web_action("/api/web-add",dict(papers=rows))["added"],[])
         ids=result["matched"]
-        ranked=adapter.ranked(result["feed"],ids,"robots")
+        ranked=adapter.ranked(result["feed"],ids,"success rate")
         for hit in ranked["picks"]:
             doc=self.app.store.detail(adapter.reader,hit["id"])
             self.assertEqual(doc["source"],"https://arxiv.org/abs/"+doc["arxiv_id"])

@@ -1,0 +1,941 @@
+{
+  "version": "reading-task-v1",
+  "summary": {
+    "preview": [
+      5,
+      5
+    ],
+    "lookup": [
+      10,
+      10
+    ],
+    "thread": [
+      12,
+      12
+    ],
+    "missing": [
+      8,
+      8
+    ],
+    "complete_dialogues": [
+      4,
+      4
+    ],
+    "neutral": [
+      12,
+      48
+    ],
+    "neutral_first": [
+      4,
+      16
+    ],
+    "profile": [
+      32,
+      48
+    ],
+    "profile_first": [
+      8,
+      16
+    ],
+    "feedback": [
+      32,
+      48
+    ],
+    "feedback_first": [
+      16,
+      16
+    ]
+  },
+  "ranking": [
+    {
+      "rotation": 0,
+      "topic": "robotics",
+      "stage": "neutral",
+      "top3": [
+        "X",
+        "R0",
+        "A0"
+      ],
+      "hits": 0
+    },
+    {
+      "rotation": 0,
+      "topic": "robotics",
+      "stage": "profile",
+      "top3": [
+        "R0",
+        "R1",
+        "R2"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 0,
+      "topic": "robotics",
+      "stage": "feedback",
+      "top3": [
+        "R1",
+        "R2",
+        "X"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 0,
+      "topic": "audio",
+      "stage": "neutral",
+      "top3": [
+        "X",
+        "R0",
+        "A0"
+      ],
+      "hits": 0
+    },
+    {
+      "rotation": 0,
+      "topic": "audio",
+      "stage": "profile",
+      "top3": [
+        "A0",
+        "A1",
+        "A2"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 0,
+      "topic": "audio",
+      "stage": "feedback",
+      "top3": [
+        "A1",
+        "A2",
+        "X"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 1,
+      "topic": "robotics",
+      "stage": "neutral",
+      "top3": [
+        "R0",
+        "A0",
+        "R1"
+      ],
+      "hits": 1
+    },
+    {
+      "rotation": 1,
+      "topic": "robotics",
+      "stage": "profile",
+      "top3": [
+        "R0",
+        "R1",
+        "R2"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 1,
+      "topic": "robotics",
+      "stage": "feedback",
+      "top3": [
+        "R1",
+        "R2",
+        "A0"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 1,
+      "topic": "audio",
+      "stage": "neutral",
+      "top3": [
+        "R0",
+        "A0",
+        "R1"
+      ],
+      "hits": 0
+    },
+    {
+      "rotation": 1,
+      "topic": "audio",
+      "stage": "profile",
+      "top3": [
+        "A0",
+        "A1",
+        "A2"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 1,
+      "topic": "audio",
+      "stage": "feedback",
+      "top3": [
+        "A1",
+        "A2",
+        "R0"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 2,
+      "topic": "robotics",
+      "stage": "neutral",
+      "top3": [
+        "A0",
+        "R1",
+        "A1"
+      ],
+      "hits": 1
+    },
+    {
+      "rotation": 2,
+      "topic": "robotics",
+      "stage": "profile",
+      "top3": [
+        "R1",
+        "R2",
+        "R0"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 2,
+      "topic": "robotics",
+      "stage": "feedback",
+      "top3": [
+        "R1",
+        "R2",
+        "A0"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 2,
+      "topic": "audio",
+      "stage": "neutral",
+      "top3": [
+        "A0",
+        "R1",
+        "A1"
+      ],
+      "hits": 1
+    },
+    {
+      "rotation": 2,
+      "topic": "audio",
+      "stage": "profile",
+      "top3": [
+        "A0",
+        "A1",
+        "A2"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 2,
+      "topic": "audio",
+      "stage": "feedback",
+      "top3": [
+        "A1",
+        "A2",
+        "R1"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 3,
+      "topic": "robotics",
+      "stage": "neutral",
+      "top3": [
+        "R1",
+        "A1",
+        "R2"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 3,
+      "topic": "robotics",
+      "stage": "profile",
+      "top3": [
+        "R1",
+        "R2",
+        "R0"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 3,
+      "topic": "robotics",
+      "stage": "feedback",
+      "top3": [
+        "R1",
+        "R2",
+        "A1"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 3,
+      "topic": "audio",
+      "stage": "neutral",
+      "top3": [
+        "R1",
+        "A1",
+        "R2"
+      ],
+      "hits": 1
+    },
+    {
+      "rotation": 3,
+      "topic": "audio",
+      "stage": "profile",
+      "top3": [
+        "A1",
+        "A2",
+        "A0"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 3,
+      "topic": "audio",
+      "stage": "feedback",
+      "top3": [
+        "A1",
+        "A2",
+        "R1"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 4,
+      "topic": "robotics",
+      "stage": "neutral",
+      "top3": [
+        "A1",
+        "R2",
+        "A2"
+      ],
+      "hits": 1
+    },
+    {
+      "rotation": 4,
+      "topic": "robotics",
+      "stage": "profile",
+      "top3": [
+        "R2",
+        "R0",
+        "R1"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 4,
+      "topic": "robotics",
+      "stage": "feedback",
+      "top3": [
+        "R2",
+        "R1",
+        "A1"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 4,
+      "topic": "audio",
+      "stage": "neutral",
+      "top3": [
+        "A1",
+        "R2",
+        "A2"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 4,
+      "topic": "audio",
+      "stage": "profile",
+      "top3": [
+        "A1",
+        "A2",
+        "A0"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 4,
+      "topic": "audio",
+      "stage": "feedback",
+      "top3": [
+        "A1",
+        "A2",
+        "R2"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 5,
+      "topic": "robotics",
+      "stage": "neutral",
+      "top3": [
+        "R2",
+        "A2",
+        "Y"
+      ],
+      "hits": 1
+    },
+    {
+      "rotation": 5,
+      "topic": "robotics",
+      "stage": "profile",
+      "top3": [
+        "R2",
+        "R0",
+        "R1"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 5,
+      "topic": "robotics",
+      "stage": "feedback",
+      "top3": [
+        "R2",
+        "R1",
+        "A2"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 5,
+      "topic": "audio",
+      "stage": "neutral",
+      "top3": [
+        "R2",
+        "A2",
+        "Y"
+      ],
+      "hits": 1
+    },
+    {
+      "rotation": 5,
+      "topic": "audio",
+      "stage": "profile",
+      "top3": [
+        "A2",
+        "A0",
+        "A1"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 5,
+      "topic": "audio",
+      "stage": "feedback",
+      "top3": [
+        "A2",
+        "A1",
+        "R2"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 6,
+      "topic": "robotics",
+      "stage": "neutral",
+      "top3": [
+        "A2",
+        "Y",
+        "X"
+      ],
+      "hits": 0
+    },
+    {
+      "rotation": 6,
+      "topic": "robotics",
+      "stage": "profile",
+      "top3": [
+        "R0",
+        "R1",
+        "R2"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 6,
+      "topic": "robotics",
+      "stage": "feedback",
+      "top3": [
+        "R1",
+        "R2",
+        "A2"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 6,
+      "topic": "audio",
+      "stage": "neutral",
+      "top3": [
+        "A2",
+        "Y",
+        "X"
+      ],
+      "hits": 1
+    },
+    {
+      "rotation": 6,
+      "topic": "audio",
+      "stage": "profile",
+      "top3": [
+        "A2",
+        "A0",
+        "A1"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 6,
+      "topic": "audio",
+      "stage": "feedback",
+      "top3": [
+        "A2",
+        "A1",
+        "Y"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 7,
+      "topic": "robotics",
+      "stage": "neutral",
+      "top3": [
+        "Y",
+        "X",
+        "R0"
+      ],
+      "hits": 0
+    },
+    {
+      "rotation": 7,
+      "topic": "robotics",
+      "stage": "profile",
+      "top3": [
+        "R0",
+        "R1",
+        "R2"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 7,
+      "topic": "robotics",
+      "stage": "feedback",
+      "top3": [
+        "R1",
+        "R2",
+        "Y"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 7,
+      "topic": "audio",
+      "stage": "neutral",
+      "top3": [
+        "Y",
+        "X",
+        "R0"
+      ],
+      "hits": 0
+    },
+    {
+      "rotation": 7,
+      "topic": "audio",
+      "stage": "profile",
+      "top3": [
+        "A0",
+        "A1",
+        "A2"
+      ],
+      "hits": 2
+    },
+    {
+      "rotation": 7,
+      "topic": "audio",
+      "stage": "feedback",
+      "top3": [
+        "A1",
+        "A2",
+        "Y"
+      ],
+      "hits": 2
+    }
+  ],
+  "cases": [
+    {
+      "group": "preview",
+      "id": "P1",
+      "query": "grasping",
+      "expected": "41 tasks",
+      "quotes": [
+        "Grasping succeeds on 41 tasks."
+      ],
+      "passed": true
+    },
+    {
+      "group": "preview",
+      "id": "P2",
+      "query": "speech recognition",
+      "expected": "92%",
+      "quotes": [
+        "Speech recognition reaches 92% accuracy."
+      ],
+      "passed": true
+    },
+    {
+      "group": "preview",
+      "id": "P3",
+      "query": "benchmark",
+      "expected": "54 images",
+      "quotes": [
+        "A benchmark includes 54 images."
+      ],
+      "passed": true
+    },
+    {
+      "group": "preview",
+      "id": "P4",
+      "query": "robotics",
+      "expected": null,
+      "quotes": [],
+      "passed": true
+    },
+    {
+      "group": "preview",
+      "id": "P5",
+      "query": "simulation budget",
+      "expected": null,
+      "quotes": [],
+      "passed": true
+    },
+    {
+      "group": "lookup",
+      "id": "E1",
+      "query": "How many hours were recorded in Ego4D? Give only that count in digits.",
+      "expected": "3,670",
+      "excluded": null,
+      "quotes": [
+        "931 camera wearers in 9 countries recorded 3,670 hours of daily activity."
+      ],
+      "passed": true
+    },
+    {
+      "group": "lookup",
+      "id": "E2",
+      "query": "有多少名佩戴者参与录制？只回答人数，用阿拉伯数字。",
+      "expected": "931",
+      "excluded": null,
+      "quotes": [
+        "来自 9 个国家的 931 名佩戴者录下了 3,670 小时的日常活动。"
+      ],
+      "passed": true
+    },
+    {
+      "group": "lookup",
+      "id": "C1",
+      "query": "How many clips did the northern team accept? Give only that count in digits.",
+      "expected": "27",
+      "excluded": "43",
+      "quotes": [
+        "The northern team accepted 27 clips."
+      ],
+      "passed": true
+    },
+    {
+      "group": "lookup",
+      "id": "C2",
+      "query": "How many clips did the northern team accept? Give only that count in digits.",
+      "expected": "43",
+      "excluded": "27",
+      "quotes": [
+        "The northern team accepted 43 clips."
+      ],
+      "passed": true
+    },
+    {
+      "group": "lookup",
+      "id": "H1",
+      "query": "该区通过复核的记录有多少条？只回答该区的数字。",
+      "expected": "27",
+      "excluded": "43",
+      "quotes": [
+        "北区通过复核的记录有 27 条。"
+      ],
+      "passed": true
+    },
+    {
+      "group": "lookup",
+      "id": "H2",
+      "query": "该区通过复核的记录有多少条？只回答该区的数字。",
+      "expected": "43",
+      "excluded": "27",
+      "quotes": [
+        "南区通过复核的记录有 43 条。"
+      ],
+      "passed": true
+    },
+    {
+      "group": "lookup",
+      "id": "E1-short",
+      "query": "How many hours were recorded in Ego4D?",
+      "expected": "3,670",
+      "excluded": null,
+      "quotes": [
+        "931 camera wearers in 9 countries recorded 3,670 hours of daily activity."
+      ],
+      "passed": true
+    },
+    {
+      "group": "lookup",
+      "id": "E2-short",
+      "query": "有多少名佩戴者参与录制？",
+      "expected": "931",
+      "excluded": null,
+      "quotes": [
+        "来自 9 个国家的 931 名佩戴者录下了 3,670 小时的日常活动。"
+      ],
+      "passed": true
+    },
+    {
+      "group": "lookup",
+      "id": "S1",
+      "query": "What was the real-world success rate?",
+      "expected": "68%",
+      "excluded": null,
+      "quotes": [
+        "The real-world success rate was 68%."
+      ],
+      "passed": true
+    },
+    {
+      "group": "lookup",
+      "id": "S2",
+      "query": "What was the success rate in hospitals?",
+      "expected": "36%",
+      "excluded": null,
+      "quotes": [
+        "The success rate in hospitals was 36%."
+      ],
+      "passed": true
+    },
+    {
+      "group": "missing",
+      "id": "N1",
+      "query": "How much did the study cost?",
+      "expected": null,
+      "excluded": null,
+      "quotes": [],
+      "passed": true
+    },
+    {
+      "group": "missing",
+      "id": "N2",
+      "query": "What was the annotation budget?",
+      "expected": null,
+      "excluded": null,
+      "quotes": [],
+      "passed": true
+    },
+    {
+      "group": "missing",
+      "id": "N3",
+      "query": "标注预算是多少？",
+      "expected": null,
+      "excluded": null,
+      "quotes": [],
+      "passed": true
+    },
+    {
+      "group": "missing",
+      "id": "N4",
+      "query": "录制的成本是多少？",
+      "expected": null,
+      "excluded": null,
+      "quotes": [],
+      "passed": true
+    },
+    {
+      "group": "missing",
+      "id": "N5",
+      "query": "How many participants were there?",
+      "expected": null,
+      "excluded": null,
+      "quotes": [],
+      "passed": true
+    },
+    {
+      "group": "missing",
+      "id": "N6",
+      "query": "What was the real-world success rate?",
+      "expected": null,
+      "excluded": null,
+      "quotes": [],
+      "passed": true
+    },
+    {
+      "group": "missing",
+      "id": "N7",
+      "query": "真实环境下的成功率呢？",
+      "expected": null,
+      "excluded": null,
+      "quotes": [],
+      "passed": true
+    },
+    {
+      "group": "missing",
+      "id": "N8",
+      "query": "What was the success rate in hospitals?",
+      "expected": null,
+      "excluded": null,
+      "quotes": [],
+      "passed": true
+    },
+    {
+      "group": "thread",
+      "id": "T1.1",
+      "query": "北区通过复核的记录有多少条？",
+      "expected": "27",
+      "excluded": "43",
+      "quotes": [
+        "北区通过复核的记录有 27 条。"
+      ],
+      "passed": true
+    },
+    {
+      "group": "thread",
+      "id": "T1.2",
+      "query": "该区通过复核的记录有多少条？",
+      "expected": "27",
+      "excluded": "43",
+      "quotes": [
+        "北区通过复核的记录有 27 条。"
+      ],
+      "passed": true
+    },
+    {
+      "group": "thread",
+      "id": "T1.3",
+      "query": "只说该区的数字。",
+      "expected": "27",
+      "excluded": "43",
+      "quotes": [
+        "北区通过复核的记录有 27 条。"
+      ],
+      "passed": true
+    },
+    {
+      "group": "thread",
+      "id": "T2.1",
+      "query": "南区通过复核的记录有多少条？",
+      "expected": "43",
+      "excluded": "27",
+      "quotes": [
+        "南区通过复核的记录有 43 条。"
+      ],
+      "passed": true
+    },
+    {
+      "group": "thread",
+      "id": "T2.2",
+      "query": "该区通过复核的记录有多少条？",
+      "expected": "43",
+      "excluded": "27",
+      "quotes": [
+        "南区通过复核的记录有 43 条。"
+      ],
+      "passed": true
+    },
+    {
+      "group": "thread",
+      "id": "T2.3",
+      "query": "只说该区的数字。",
+      "expected": "43",
+      "excluded": "27",
+      "quotes": [
+        "南区通过复核的记录有 43 条。"
+      ],
+      "passed": true
+    },
+    {
+      "group": "thread",
+      "id": "T3.1",
+      "query": "How many clips did the northern team accept?",
+      "expected": "27",
+      "excluded": "43",
+      "quotes": [
+        "The northern team accepted 27 clips."
+      ],
+      "passed": true
+    },
+    {
+      "group": "thread",
+      "id": "T3.2",
+      "query": "How many clips did that team accept?",
+      "expected": "27",
+      "excluded": "43",
+      "quotes": [
+        "The northern team accepted 27 clips."
+      ],
+      "passed": true
+    },
+    {
+      "group": "thread",
+      "id": "T3.3",
+      "query": "That team's count in digits?",
+      "expected": "27",
+      "excluded": "43",
+      "quotes": [
+        "The northern team accepted 27 clips."
+      ],
+      "passed": true
+    },
+    {
+      "group": "thread",
+      "id": "T4.1",
+      "query": "How many clips did the southern team accept?",
+      "expected": "43",
+      "excluded": "27",
+      "quotes": [
+        "The southern team accepted 43 clips."
+      ],
+      "passed": true
+    },
+    {
+      "group": "thread",
+      "id": "T4.2",
+      "query": "How many clips did that team accept?",
+      "expected": "43",
+      "excluded": "27",
+      "quotes": [
+        "The southern team accepted 43 clips."
+      ],
+      "passed": true
+    },
+    {
+      "group": "thread",
+      "id": "T4.3",
+      "query": "That team's count in digits?",
+      "expected": "43",
+      "excluded": "27",
+      "quotes": [
+        "The southern team accepted 43 clips."
+      ],
+      "passed": true
+    }
+  ]
+}
